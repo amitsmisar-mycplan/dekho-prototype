@@ -3,6 +3,11 @@ export type Tone = 'hinglish' | 'indianEnglish';
 export const toneForLanguages = (languages: readonly string[]): Tone => languages.includes('Hindi') ? 'hinglish' : 'indianEnglish';
 export interface CopyLine { indianEnglish: string; hinglish: string }
 export const commonCopy = {
+  "title_format": { "indianEnglish": "Title format", "hinglish": "Title format" },
+  "format_all": { "indianEnglish": "All", "hinglish": "All" },
+  "format_movies": { "indianEnglish": "Movies", "hinglish": "Movies" },
+  "format_series": { "indianEnglish": "Series", "hinglish": "Series" },
+  "show_all_formats": { "indianEnglish": "Show all formats", "hinglish": "Show all formats" },
   "good_company_great_stories": {
     "indianEnglish": "GREAT PICKS. GREAT STORIES.",
     "hinglish": "GREAT PICKS. GREAT STORIES."
@@ -969,6 +974,8 @@ export const shortlistCopy = {
   }
 } as const;
 export const homeCopy = {
+  "series_to_start": { "indianEnglish": "Series to start", "hinglish": "Series to start" },
+  "no_picks_for_format": { "indianEnglish": "No picks match this mood and format yet.", "hinglish": "No picks match this mood and format yet." },
   "try_other_languages": {
     "indianEnglish": "Try other languages",
     "hinglish": "Try other languages"
@@ -2219,6 +2226,7 @@ export const profileCopy = {
   }
 } as const;
 export const searchCopy = {
+  "no_titles_for_format": { "indianEnglish": "No watchable titles match this filter.", "hinglish": "No watchable titles match this filter." },
   "provider_availability_is_illustrative_rentals_are_never_labelled_": {
     "indianEnglish": "Provider availability is illustrative. Rentals are never labelled as included in your subscription.",
     "hinglish": "Provider availability is illustrative. Rentals are never labelled as included in your subscription."
@@ -3153,6 +3161,7 @@ export const brandCopy = {
   }
 } as const;
 export const labelsCopy = {
+  "Romance": { "indianEnglish": "Romance", "hinglish": "Romance" },
   "stream": {
     "indianEnglish": "Watch with subscription",
     "hinglish": "Watch with subscription"

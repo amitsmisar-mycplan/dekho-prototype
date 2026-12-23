@@ -55,6 +55,11 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | checkin | rating | How was it? | How was it? |
 | checkin | close | Close | Close |
 | checkin | nextError | Could not find the next picks. Please try again. | Could not find the next picks. Please try again. |
+| common | title_format | Title format | Title format |
+| common | format_all | All | All |
+| common | format_movies | Movies | Movies |
+| common | format_series | Series | Series |
+| common | show_all_formats | Show all formats | Show all formats |
 | common | good_company_great_stories | GREAT PICKS. GREAT STORIES. | GREAT PICKS. GREAT STORIES. |
 | common | a_small_screen_a_big_night | A SMALL SCREEN. A BIG NIGHT. | A SMALL SCREEN. A BIG NIGHT. |
 | common | separator | . | . |
@@ -295,6 +300,8 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | shortlist | swap_this_one | Swap this one | Swap this one |
 | shortlist | catalog_pick | Saved title | Saved title |
 | shortlist | loading_title | Loading title | Loading title |
+| home | series_to_start | Series to start | Series to start |
+| home | no_picks_for_format | No picks match this mood and format yet. | No picks match this mood and format yet. |
 | home | try_other_languages | Try other languages | Try other languages |
 | home | picks_match_these_preferences_yet |  picks match these preferences yet. |  picks match these preferences yet. |
 | home | no | No  | No  |
@@ -604,6 +611,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | profile | avatar_violet | Violet | Violet |
 | profile | group_summary | {group} · {count} {nights} · last: {winner} | {group} · {count} {nights} · last: {winner} |
 | profile | no_winner_yet | No winner yet | No winner yet |
+| search | no_titles_for_format | No watchable titles match this filter. | No watchable titles match this filter. |
 | search | provider_availability_is_illustrative_rentals_are_never_labelled_ | Provider availability is illustrative. Rentals are never labelled as included in your subscription. | Provider availability is illustrative. Rentals are never labelled as included in your subscription. |
 | search | panchayat | Panchayat | Panchayat |
 | search | jersey | Jersey | Jersey |
@@ -832,6 +840,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | pollErrors | invalid_choices | Choose two to four different titles. | Choose two to four different titles. |
 | brand | dekho_tagline | What should I watch? Sorted. | What should I watch? Sorted. |
 | brand | watchadda_tagline | Find your next watch. | Find your next watch. |
+| labels | Romance | Romance | Romance |
 | labels | stream | Watch with subscription | Watch with subscription |
 | labels | rent | Rent | Rent |
 | labels | buy | Buy | Buy |
