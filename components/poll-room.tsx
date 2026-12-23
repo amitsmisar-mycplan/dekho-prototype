@@ -28,6 +28,7 @@ export function PollRoom({ id, snapshot, options, result = false, demo = false }
   const [pending, setPending] = useState<{ titleId: string; rating: Rating } | null>(null), [name, setName] = useState(''), [take, setTake] = useState<string | null>(null);
   const [streak, setStreak] = useState(0), [simulating, setSimulating] = useState(false), [dismissed, setDismissed] = useState(false), [busy, setBusy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), busyRef = useRef(false);
+  const opened = useRef<string | null>(null), viewed = useRef<string | null>(null);
   useEffect(() => {
     const pendingTimers = timers.current; let active = true; setNow(Date.now()); setOrigin(window.location.origin);
     try { const who = voterIdentity(); setIdentity(who); setName(who.name); } catch { setNotice(formatCopy(voterCopy['allow_browser_storage_to_vote_in_this_prototype'])); }
@@ -37,11 +38,15 @@ export function PollRoom({ id, snapshot, options, result = false, demo = false }
       finally { if (active) setReady(true); }
     };
     void refresh(); const off = pollStore.subscribe(() => { void refresh(); }); const timer = setInterval(() => setNow(Date.now()), 1000);
-    if (result) track('result_view', { pollId: id });
     return () => { active = false; off(); clearInterval(timer); pendingTimers.forEach(clearTimeout); };
   }, [id, snapshot, options, result]);
   useEffect(() => { if (pending) dialog.current?.showModal(); else dialog.current?.close(); }, [pending]);
   const closed = Boolean(poll && (poll.closedAt || (now && now >= Date.parse(poll.deadline))));
+  useEffect(() => {
+    if (!ready || poll?.id !== id || demo) return;
+    if (!result && opened.current !== id) { opened.current = id; track('poll_open', { pollId: id }); }
+    if ((result || closed) && viewed.current !== id) { viewed.current = id; track('result_view', { pollId: id }); }
+  }, [ready, poll?.id, id, result, closed, demo]);
   useEffect(() => { if (closed) void pollStore.getStreak(id).then(setStreak).catch(() => {}); }, [closed, id]);
   if (!poll) return !ready ? <div className="vote-page loading-page" role="status" aria-label={formatCopy(voterCopy['loading_movie_night'])}><div className="skeleton skeleton-heading"/><div className="loading-cards">{[0, 1].map((n) => <div className="skeleton" key={n}/>)}</div></div> : <div className="vote-page poll-missing"><div className="state-symbol" aria-hidden="true"><Clapperboard size={36}/></div><h1>{notice ? formatCopy(voterCopy['a_little_intermission']) : formatCopy(voterCopy['this_night_is_off_the_reel'])}</h1><p>{notice ? formatCopy(voterCopy['we_couldn_t_load_this_poll_check_your_connection_and_try_again']) : formatCopy(voterCopy['that_poll_doesn_t_exist_here_ask_your_friend_for_the_latest_link_'])}</p>{notice && <button className="button button-primary" onClick={() => window.location.reload()}>{formatCopy(voterCopy['try_again'])}</button>}<Link prefetch={false} className="button button-secondary" href="/">{formatCopy(voterCopy['find_tonight_s_picks'])}</Link></div>;
   const picks = poll.titleIds.flatMap((id) => options.find((o) => o.id === id) ?? []), scores = scorePoll(poll, Object.fromEntries(picks.map((p) => [p.id, p.rating])));
@@ -52,7 +57,7 @@ export function PollRoom({ id, snapshot, options, result = false, demo = false }
   async function submit(titleId: string, rating: Rating, voterName = identity.name) {
     if (!voterName.trim()) { setPending({ titleId, rating }); return; }
     if (busyRef.current) return; busyRef.current = true; setBusy(true);
-    try { const who = saveVoterName(voterName); setIdentity(who); await pollStore.rateTitle(id, who.id, who.name, titleId, rating); track('vote_cast', { pollId: id, titleId, score: rating.score }); setNotice(formatCopy(voterCopy['vote_saved'])); setPending(null); }
+    try { const who = saveVoterName(voterName); setIdentity(who); await pollStore.rateTitle(id, who.id, who.name, titleId, rating); track('vote_cast', { pollId: id, titleId, score: rating.score, demo }); setNotice(formatCopy(voterCopy['vote_saved'])); setPending(null); }
     catch (e) { setNotice(e instanceof Error ? e.message : formatCopy(voterCopy['could_not_save_try_again'])); }
     finally { busyRef.current = false; setBusy(false); }
   }
