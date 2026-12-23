@@ -5,7 +5,7 @@ import { pollErrorsCopy } from '@/.generated/copy/pollErrors';
 import { createClient, type SupabaseClient, type RealtimeChannel } from '@supabase/supabase-js';
 import { supabaseUrl, supabaseAnonKey, selfDeviceAlias, usableCreatorName } from './config';
 import { privateDeviceId } from './device';
-import { parseSnapshot } from './share';
+import { defaultPollName, parseSnapshot } from './share';
 import { scorePoll } from './results';
 import type { Poll, PollStore } from './types';
 import { nanoid8 } from './id';
@@ -58,7 +58,7 @@ export function createSupabasePollStore(client: SupabaseClient, realtime = typeo
       if (input.titleIds.some((id) => !catalog.some((t) => t.id === id && canPickTonight(t)))) throw new Error(formatCopy(pollErrorsCopy['choose_catalog_titles_for_this_poll']));
       for (let attempt = 0; attempt < 3; attempt++) {
         const id = nanoid8();
-        const { data, error } = await client.rpc('create_poll', { p_id: id, p_name: input.name?.trim() ?? '', p_note: input.note ?? '', p_creator_name: creator, p_title_ids: input.titleIds, p_deadline: input.deadline, p_group_name: input.groupName ?? '' });
+        const { data, error } = await client.rpc('create_poll', { p_id: id, p_name: input.name?.trim() || defaultPollName(), p_note: input.note ?? '', p_creator_name: creator, p_title_ids: input.titleIds, p_deadline: input.deadline, p_group_name: input.groupName ?? '' });
         if (error?.code === '23505') continue;
         if (error) throw cloudError(error);
         const poll = parseCloudPoll(data); if (!poll) throw new Error(formatCopy(pollErrorsCopy['the_poll_was_not_created'])); watch(id); emit(); return poll;

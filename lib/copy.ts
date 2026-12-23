@@ -4,8 +4,8 @@ export const toneForLanguages = (languages: readonly string[]): Tone => language
 export interface CopyLine { indianEnglish: string; hinglish: string }
 export const commonCopy = {
   "good_company_great_stories": {
-    "indianEnglish": "GOOD COMPANY. GREAT STORIES.",
-    "hinglish": "GOOD COMPANY. GREAT STORIES."
+    "indianEnglish": "GREAT PICKS. GREAT STORIES.",
+    "hinglish": "GREAT PICKS. GREAT STORIES."
   },
   "a_small_screen_a_big_night": {
     "indianEnglish": "A SMALL SCREEN. A BIG NIGHT.",
@@ -56,16 +56,16 @@ export const commonCopy = {
     "hinglish": "Original generated artwork. This product is not endorsed or certified by TMDb. Ratings and India availability are illustrative."
   },
   "india_only_built_for_movie_nights": {
-    "indianEnglish": "India only · Built for movie nights",
-    "hinglish": "India only · Built for movie nights"
+    "indianEnglish": "Made for India",
+    "hinglish": "Made for India"
   },
   "getting_ready": {
     "indianEnglish": "Getting ready",
     "hinglish": "Getting ready"
   },
   "kya_dekhein": {
-    "indianEnglish": "What shall we watch?",
-    "hinglish": "What shall we watch?"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "value_home": {
     "indianEnglish": "{p1} home",
@@ -84,12 +84,12 @@ export const commonCopy = {
     "hinglish": "9:41"
   },
   "made_for_your_kind_of_people": {
-    "indianEnglish": "MADE FOR YOUR KIND OF PEOPLE",
-    "hinglish": "MADE FOR YOUR KIND OF PEOPLE"
+    "indianEnglish": "MADE FOR INDIA",
+    "hinglish": "MADE FOR INDIA"
   },
   "more_movie_nights": {
-    "indianEnglish": "More movie nights.",
-    "hinglish": "More movie nights."
+    "indianEnglish": "More watching.",
+    "hinglish": "More watching."
   },
   "less_scrolling": {
     "indianEnglish": "Less scrolling.",
@@ -104,8 +104,8 @@ export const commonCopy = {
     "hinglish": "Loading…"
   },
   "getting_your_next_movie_night_ready": {
-    "indianEnglish": "Getting your next movie night ready",
-    "hinglish": "Getting your next movie night ready"
+    "indianEnglish": "Getting your next picks ready",
+    "hinglish": "Getting your next picks ready"
   },
   "dismiss_notification": {
     "indianEnglish": "Dismiss notification",
@@ -171,9 +171,9 @@ export const commonCopy = {
     "indianEnglish": "A little",
     "hinglish": "A little"
   },
-  "less_scrolling_more_movie_nights_a_mobile_first_prototype_for_pic": {
-    "indianEnglish": "Less scrolling, more movie nights. A mobile-first prototype for picking what to watch together in India.",
-    "hinglish": "Less scrolling, more movie nights. A mobile-first prototype for picking what to watch together in India."
+  "core_line": {
+    "indianEnglish": "Stuck on what to watch? Send your shortlist to friends and let them pick.",
+    "hinglish": "Stuck on what to watch? Send your shortlist to friends and let them pick."
   },
   "s_value": {
     "indianEnglish": "%s · {p1}",
@@ -188,8 +188,8 @@ export const commonCopy = {
     "hinglish": "That page isn’t in tonight’s lineup."
   },
   "right_company": {
-    "indianEnglish": "right company.",
-    "hinglish": "right company."
+    "indianEnglish": "right place.",
+    "hinglish": "right place."
   },
   "wrong_screen": {
     "indianEnglish": "Wrong screen,",
@@ -538,16 +538,16 @@ export const kitCopy = {
     "hinglish": "YOU"
   },
   "three_friends_one_movie_night": {
-    "indianEnglish": "Three friends. One movie night.",
-    "hinglish": "Three friends. One movie night."
+    "indianEnglish": "Three friends. One recommendation.",
+    "hinglish": "Three friends. One recommendation."
   },
   "the_usual_suspects": {
     "indianEnglish": "The usual suspects",
     "hinglish": "The usual suspects"
   },
   "better_with_your_people": {
-    "indianEnglish": "Better with your people.",
-    "hinglish": "Better with your people."
+    "indianEnglish": "Better with friends’ recommendations.",
+    "hinglish": "Better with friends’ recommendations."
   },
   "06_people": {
     "indianEnglish": "06 / PEOPLE",
@@ -646,12 +646,12 @@ export const kitCopy = {
     "hinglish": " Save for a rainy day"
   },
   "saved_a_little_movie_night_inspiration": {
-    "indianEnglish": "Saved a little movie-night inspiration.",
-    "hinglish": "Saved a little movie-night inspiration."
+    "indianEnglish": "Saved a little watchlist inspiration.",
+    "hinglish": "Saved a little watchlist inspiration."
   },
   "put_it_to_the_group": {
-    "indianEnglish": "Put it to the group ",
-    "hinglish": "Put it to the group "
+    "indianEnglish": "Ask friends",
+    "hinglish": "Ask friends"
   },
   "good_choice_tonight_is_looking_up": {
     "indianEnglish": "Good choice. Tonight is looking up.",
@@ -686,8 +686,8 @@ export const kitCopy = {
     "hinglish": "?"
   },
   "kya_dekhein": {
-    "indianEnglish": "What shall we watch",
-    "hinglish": "What shall we watch"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "bricolage_grotesque_display": {
     "indianEnglish": "BRICOLAGE GROTESQUE / DISPLAY",
@@ -774,8 +774,8 @@ export const kitCopy = {
     "hinglish": "Catalog lab"
   },
   "value_generated_posters_and_friday_movie_night_poll_details": {
-    "indianEnglish": "{p1} generated posters and Friday movie night poll details",
-    "hinglish": "{p1} generated posters and Friday movie night poll details"
+    "indianEnglish": "{p1} generated posters and sample poll details",
+    "hinglish": "{p1} generated posters and sample poll details"
   },
   "open_value_title_og_image": {
     "indianEnglish": "Open {p1}-title OG image",
@@ -786,8 +786,8 @@ export const kitCopy = {
     "hinglish": " titles"
   },
   "friday_movie_night": {
-    "indianEnglish": "Friday movie night",
-    "hinglish": "Friday movie night"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "1200_630_open_an_image_for_full_size_the_outline_marks_the_center": {
     "indianEnglish": " · 1200 × 630. Open an image for full size. The outline marks the centered square crop; all posters stay inside it. Deadlines use India time.",
@@ -808,8 +808,8 @@ export const shortlistCopy = {
     "hinglish": "Try another title for a fresh set of matches."
   },
   "your_shortlist_is_ready_for_the_group": {
-    "indianEnglish": "Your shortlist is ready for the group.",
-    "hinglish": "Your shortlist is ready for the group."
+    "indianEnglish": "Your shortlist is ready to send to friends.",
+    "hinglish": "Your shortlist is ready to send to friends."
   },
   "that_s_the_deck_yaar": {
     "indianEnglish": "You’ve reached the last pick.",
@@ -892,8 +892,8 @@ export const shortlistCopy = {
     "hinglish": "Remove"
   },
   "value_of_4_picks_everyone_gets_a_say": {
-    "indianEnglish": "{p1} of 4 picks. Everyone gets a say.",
-    "hinglish": "{p1} of 4 picks. Everyone gets a say."
+    "indianEnglish": "{p1} of 4 picks. Let friends help you choose.",
+    "hinglish": "{p1} of 4 picks. Let friends help you choose."
   },
   "remove_sample_picks_and_choose_catalog_titles_to_start_a_poll": {
     "indianEnglish": "Remove unavailable picks before starting a poll.",
@@ -904,8 +904,8 @@ export const shortlistCopy = {
     "hinglish": "Pick at least 2 titles"
   },
   "ask_the_group": {
-    "indianEnglish": "Ask the group",
-    "hinglish": "Ask the group"
+    "indianEnglish": "Ask friends",
+    "hinglish": "Ask friends"
   },
   "drag_the_grip_to_reorder_swipe_a_card_sideways_to_remove": {
     "indianEnglish": "Drag the grip to reorder. Swipe a card sideways to remove.",
@@ -986,16 +986,16 @@ export const homeCopy = {
     "hinglish": "Try a different mood."
   },
   "replaces_your_current_shortlist_then_ask_the_group": {
-    "indianEnglish": "Replaces your current shortlist. Then ask the group.",
-    "hinglish": "Replaces your current shortlist. Then ask the group."
+    "indianEnglish": "Replaces your current shortlist. Then ask friends.",
+    "hinglish": "Replaces your current shortlist. Then ask friends."
   },
   "a_group_shortlist_needs_at_least_two_picks": {
-    "indianEnglish": "A group shortlist needs at least two picks.",
-    "hinglish": "A group shortlist needs at least two picks."
+    "indianEnglish": "A poll needs at least two picks.",
+    "hinglish": "A poll needs at least two picks."
   },
   "put_these_to_the_group": {
-    "indianEnglish": "Put these to the group ",
-    "hinglish": "Put these to the group "
+    "indianEnglish": "Ask friends",
+    "hinglish": "Ask friends"
   },
   "in_this_small_catalog": {
     "indianEnglish": " in this small catalogue.",
@@ -1018,8 +1018,8 @@ export const homeCopy = {
     "hinglish": "The picks didn’t load. Close this sheet and give it another try."
   },
   "a_few_contenders_for_the_group": {
-    "indianEnglish": "A few contenders for the group.",
-    "hinglish": "A few contenders for the group."
+    "indianEnglish": "A few contenders for your shortlist.",
+    "hinglish": "A few contenders for your shortlist."
   },
   "value_sorted": {
     "indianEnglish": "{p1}? Sorted.",
@@ -1062,8 +1062,8 @@ export const homeCopy = {
     "hinglish": "Free to watch"
   },
   "tonight_we_want": {
-    "indianEnglish": "Tonight we want…",
-    "hinglish": "Tonight we want…"
+    "indianEnglish": "What are you in the mood for?",
+    "hinglish": "What are you in the mood for?"
   },
   "skip_the_kuch_bhi": {
     "indianEnglish": "PICK A MOOD",
@@ -1158,8 +1158,8 @@ export const homeCopy = {
     "hinglish": "Director"
   },
   "value_valuevalue_kya_plan_hai": {
-    "indianEnglish": "{p1} {p2}{p3}. What shall we watch?",
-    "hinglish": "{p1} {p2}{p3}. Kya plan hai?"
+    "indianEnglish": "{p1} {p2}{p3}. What should I watch?",
+    "hinglish": "{p1} {p2}{p3}. Kya dekhoon?"
   },
   "late_night": {
     "indianEnglish": "late night",
@@ -1218,16 +1218,16 @@ export const welcomeCopy = {
     "hinglish": "Continue"
   },
   "let_s_make_a_night_of_it": {
-    "indianEnglish": "Let’s make a night of it",
-    "hinglish": "Let’s make a night of it"
+    "indianEnglish": "Let’s find something to watch",
+    "hinglish": "Let’s find something to watch"
   },
   "save_preferences": {
     "indianEnglish": "Save preferences",
     "hinglish": "Save preferences"
   },
   "your_seat_in_the_group_is_saved": {
-    "indianEnglish": "Your seat in the group is saved.",
-    "hinglish": "Your seat in the group is saved."
+    "indianEnglish": "Your preferences are saved.",
+    "hinglish": "Your preferences are saved."
   },
   "no_preference_we_ll_keep_every_language_open": {
     "indianEnglish": "No preference? We’ll keep every language open.",
@@ -1266,8 +1266,8 @@ export const welcomeCopy = {
     "hinglish": "Choose an avatar"
   },
   "what_s_your_movie_night_name": {
-    "indianEnglish": "What’s your movie-night name?",
-    "hinglish": "What’s your movie-night name?"
+    "indianEnglish": "What should friends call you?",
+    "hinglish": "What should friends call you?"
   },
   "optional": {
     "indianEnglish": "optional",
@@ -1298,16 +1298,16 @@ export const welcomeCopy = {
     "hinglish": "A first name, a nickname, your group-chat alias. Keep it you."
   },
   "one_language_or_a_whole_mix_there_s_room_for_every_kind_of_movie_": {
-    "indianEnglish": "One language or a whole mix. There’s room for every kind of movie night.",
-    "hinglish": "One language or a whole mix. There’s room for every kind of movie night."
+    "indianEnglish": "One language or a mix. Find something you’ll enjoy watching.",
+    "hinglish": "One language or a mix. Find something you’ll enjoy watching."
   },
   "we_ll_bring_the_picks_you_bring_the_subscriptions_choose_as_many_": {
     "indianEnglish": "Choose the OTT apps you can access. You can select more than one.",
     "hinglish": "Choose the OTT apps you can access. You can select more than one."
   },
   "every_group_has_a_main_character": {
-    "indianEnglish": "EVERY GROUP HAS A MAIN CHARACTER.",
-    "hinglish": "EVERY GROUP HAS A MAIN CHARACTER."
+    "indianEnglish": "MAKE IT YOURS.",
+    "hinglish": "MAKE IT YOURS."
   },
   "great_stories_speak_your_language": {
     "indianEnglish": "GREAT STORIES SPEAK YOUR LANGUAGE.",
@@ -1334,8 +1334,8 @@ export const welcomeCopy = {
     "hinglish": "Previous step"
   },
   "your_people_your_picks_your_night": {
-    "indianEnglish": "Your people. Your picks. Your night.",
-    "hinglish": "Your people. Your picks. Your night."
+    "indianEnglish": "Your shortlist. Your friends’ picks.",
+    "hinglish": "Your shortlist. Your friends’ picks."
   },
   "the_good_part_starts_now": {
     "indianEnglish": "THE GOOD PART STARTS NOW",
@@ -1363,6 +1363,10 @@ export const welcomeCopy = {
   }
 } as const;
 export const pollCreateCopy = {
+  "whatsapp_message": {
+    "indianEnglish": "Stuck on what to watch. Pick one for me? 🎬 {link}",
+    "hinglish": "Stuck on what to watch. Pick one for me? 🎬 {link}"
+  },
   "create_poll": {
     "indianEnglish": "Create poll",
     "hinglish": "Create poll"
@@ -1387,10 +1391,6 @@ export const pollCreateCopy = {
     "indianEnglish": "Voting link",
     "hinglish": "Voting link"
   },
-  "vote_for_tonight_s_picture_value": {
-    "indianEnglish": "Vote for tonight’s picture 🎬 {p2}",
-    "hinglish": "Vote for tonight’s picture 🎬 {p2}"
-  },
   "creating_poll": {
     "indianEnglish": "Creating poll",
     "hinglish": "Creating poll"
@@ -1412,8 +1412,8 @@ export const pollCreateCopy = {
     "hinglish": "Local demo mode: votes sync across tabs on this device only."
   },
   "friends_can_vote_from_any_phone_using_the_shared_link_use_a_publi": {
-    "indianEnglish": "Share the link with your group. Friends can vote on their phones without signing up.",
-    "hinglish": "Share the link with your group. Friends can vote on their phones without signing up."
+    "indianEnglish": "Send the voting link to friends. They can vote on their phones without signing up.",
+    "hinglish": "Send the voting link to friends. They can vote on their phones without signing up."
   },
   "thumbs_up_or_down_no_app_no_signup": {
     "indianEnglish": "Thumbs up or down. No app. No signup.",
@@ -1428,12 +1428,8 @@ export const pollCreateCopy = {
     "hinglish": "Closes {p1}"
   },
   "movie_night": {
-    "indianEnglish": "Movie night",
-    "hinglish": "Movie night"
-  },
-  "your_group": {
-    "indianEnglish": "Your group",
-    "hinglish": "Your group"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "your_friends_will_see": {
     "indianEnglish": "YOUR FRIENDS WILL SEE",
@@ -1444,8 +1440,8 @@ export const pollCreateCopy = {
     "hinglish": "Live voter preview"
   },
   "snacks_are_sorted_you_choose_the_film": {
-    "indianEnglish": "Let’s choose a film everyone wants to watch.",
-    "hinglish": "Let’s choose a film everyone wants to watch."
+    "indianEnglish": "Help me pick something to watch.",
+    "hinglish": "Help me pick something to watch."
   },
   "optional": {
     "indianEnglish": "(optional)",
@@ -1456,8 +1452,8 @@ export const pollCreateCopy = {
     "hinglish": "A little note "
   },
   "choose_a_time_that_s_still_ahead_of_us": {
-    "indianEnglish": "Choose a time that’s still ahead of us.",
-    "hinglish": "Choose a time that’s still ahead of us."
+    "indianEnglish": "Choose a time in the future.",
+    "hinglish": "Choose a time in the future."
   },
   "custom_deadline": {
     "indianEnglish": "Custom deadline",
@@ -1480,8 +1476,8 @@ export const pollCreateCopy = {
     "hinglish": "30 min"
   },
   "when_do_we_decide": {
-    "indianEnglish": "When do we decide?",
-    "hinglish": "When do we decide?"
+    "indianEnglish": "When should voting close?",
+    "hinglish": "When should voting close?"
   },
   "poll_name": {
     "indianEnglish": "Poll name",
@@ -1492,12 +1488,12 @@ export const pollCreateCopy = {
     "hinglish": "Your name, so friends know who’s asking"
   },
   "flatmates_college_gang": {
-    "indianEnglish": "Flatmates, College gang",
-    "hinglish": "Flatmates, College gang"
+    "indianEnglish": "Flatmates, college gang",
+    "hinglish": "Flatmates, college gang"
   },
   "which_group_is_this_for": {
-    "indianEnglish": "Which group is this for?",
-    "hinglish": "Which group is this for?"
+    "indianEnglish": "Who are you asking? (optional)",
+    "hinglish": "Who are you asking? (optional)"
   },
   "find_tonight_s_picks": {
     "indianEnglish": "Find tonight’s picks",
@@ -1512,16 +1508,16 @@ export const pollCreateCopy = {
     "hinglish": "Start with two good options."
   },
   "your_picks_their_vote_sorted": {
-    "indianEnglish": "Your picks. Your group’s vote.",
-    "hinglish": "Your picks. Your group’s vote. Bas, sorted."
+    "indianEnglish": "Your shortlist. Friends help you choose.",
+    "hinglish": "Your shortlist. Friends help you choose. Bas, sorted."
   },
   "ask_the_group": {
-    "indianEnglish": "Ask the group.",
-    "hinglish": "Ask the group."
+    "indianEnglish": "Ask friends",
+    "hinglish": "Ask friends"
   },
   "less_debate_more_movie": {
-    "indianEnglish": "LESS DEBATE. MORE MOVIE.",
-    "hinglish": "LESS DEBATE. MORE MOVIE."
+    "indianEnglish": "LESS SCROLLING. MORE WATCHING.",
+    "hinglish": "LESS SCROLLING. MORE WATCHING."
   },
   "tonight": {
     "indianEnglish": " Tonight",
@@ -1531,10 +1527,6 @@ export const pollCreateCopy = {
     "indianEnglish": "Could not create this poll. Try again.",
     "hinglish": "Could not create this poll. Try again."
   },
-  "value_vote_for_tonight_s_picture_value": {
-    "indianEnglish": "{p1}, vote for tonight’s picture 🎬 {p2}",
-    "hinglish": "{p1}, vote for tonight’s picture 🎬 {p2}"
-  },
   "give_the_poll_a_name_and_a_future_deadline": {
     "indianEnglish": "Give the poll a name and a future deadline.",
     "hinglish": "Give the poll a name and a future deadline."
@@ -1543,14 +1535,6 @@ export const pollCreateCopy = {
     "indianEnglish": "Your name helps friends know who’s asking.",
     "hinglish": "Your name helps friends know who’s asking."
   },
-  "enter_a_group_name_before_creating_the_poll": {
-    "indianEnglish": "Enter a group name before creating the poll.",
-    "hinglish": "Enter a group name before creating the poll."
-  },
-  "value_movie_night": {
-    "indianEnglish": "{p1} movie night",
-    "hinglish": "{p1} movie night"
-  }
 } as const;
 export const voterCopy = {
   "80": {
@@ -1574,8 +1558,8 @@ export const voterCopy = {
     "hinglish": "No signup. So friends know it’s you."
   },
   "who_s_joining_tonight": {
-    "indianEnglish": "Who’s joining tonight?",
-    "hinglish": "Who’s joining tonight?"
+    "indianEnglish": "What's your name?",
+    "hinglish": "What's your name?"
   },
   "just_your_first_name": {
     "indianEnglish": "JUST YOUR FIRST NAME",
@@ -1638,12 +1622,12 @@ export const voterCopy = {
     "hinglish": "Tonight: "
   },
   "pick_another_night": {
-    "indianEnglish": "Pick another night",
-    "hinglish": "Pick another night"
+    "indianEnglish": "Start a new poll",
+    "hinglish": "Start a new poll"
   },
   "no_winner_to_call_start_a_fresh_night": {
-    "indianEnglish": "No winner to call. Start a fresh night?",
-    "hinglish": "No winner to call. Start a fresh night?"
+    "indianEnglish": "No winner to call. Start a fresh poll?",
+    "hinglish": "No winner to call. Start a fresh poll?"
   },
   "no_votes_this_time": {
     "indianEnglish": "No votes this time.",
@@ -1666,7 +1650,7 @@ export const voterCopy = {
     "hinglish": "Send"
   },
   "seen_it_total_paisa_vasool": {
-    "indianEnglish": "Seen it. Worth watching together.",
+    "indianEnglish": "Seen it. Worth watching.",
     "hinglish": "Seen it. Total paisa vasool."
   },
   "optional": {
@@ -1746,28 +1730,28 @@ export const voterCopy = {
     "hinglish": "The race is on"
   },
   "the_group_has_spoken": {
-    "indianEnglish": "The group has spoken",
-    "hinglish": "The group has spoken"
+    "indianEnglish": "Your friends have picked",
+    "hinglish": "Your friends have picked"
   },
   "live_tally": {
     "indianEnglish": "Live tally",
     "hinglish": "Live tally"
   },
   "thumbs_up_for_yes_down_for_not_tonight": {
-    "indianEnglish": "Thumbs up for yes. Down for not tonight.",
-    "hinglish": "Thumbs up for yes. Down for not tonight."
+    "indianEnglish": "Thumbs up to recommend. Down to skip.",
+    "hinglish": "Thumbs up to recommend. Down to skip."
   },
   "value_wants_to_watch_something_vote": {
-    "indianEnglish": "{p1} wants to watch something. Vote!",
-    "hinglish": "{p1} wants to watch something. Vote!"
+    "indianEnglish": "{p1} is stuck on what to watch. Help them pick.",
+    "hinglish": "{p1} is stuck on what to watch. Help them pick."
   },
   "a_friend": {
     "indianEnglish": "A friend",
     "hinglish": "A friend"
   },
   "value_s_group_movie_night": {
-    "indianEnglish": "{p1}’s group movie night",
-    "hinglish": "{p1}’s group movie night"
+    "indianEnglish": "{p1} asked friends what to watch",
+    "hinglish": "{p1} asked friends what to watch"
   },
   "checking_time": {
     "indianEnglish": "Checking time…",
@@ -1790,8 +1774,8 @@ export const voterCopy = {
     "hinglish": "Voting closed before the demo finished."
   },
   "great_cast_let_s_watch_together": {
-    "indianEnglish": "Great cast. Let’s watch together.",
-    "hinglish": "Great cast. Let’s watch together."
+    "indianEnglish": "Great cast. Give it a watch.",
+    "hinglish": "Great cast. Give it a watch."
   },
   "arjun": {
     "indianEnglish": "Arjun",
@@ -1846,24 +1830,24 @@ export const voterCopy = {
     "hinglish": "Try again"
   },
   "that_poll_doesn_t_exist_here_ask_your_friend_for_the_latest_link_": {
-    "indianEnglish": "That poll doesn’t exist here. Ask your friend for the latest link, or start a fresh movie night.",
-    "hinglish": "That poll doesn’t exist here. Ask your friend for the latest link, or start a fresh movie night."
+    "indianEnglish": "That poll doesn’t exist here. Ask your friend for the latest link, or start a fresh poll.",
+    "hinglish": "That poll doesn’t exist here. Ask your friend for the latest link, or start a fresh poll."
   },
   "we_couldn_t_load_this_poll_check_your_connection_and_try_again": {
     "indianEnglish": "We couldn’t load this poll. Check your connection and try again.",
     "hinglish": "We couldn’t load this poll. Check your connection and try again."
   },
   "this_night_is_off_the_reel": {
-    "indianEnglish": "This night is off the reel.",
-    "hinglish": "This night is off the reel."
+    "indianEnglish": "This poll is off the reel.",
+    "hinglish": "This poll is off the reel."
   },
   "a_little_intermission": {
     "indianEnglish": "A little intermission.",
     "hinglish": "A little intermission."
   },
   "loading_movie_night": {
-    "indianEnglish": "Loading movie night",
-    "hinglish": "Loading movie night"
+    "indianEnglish": "Loading poll",
+    "hinglish": "Loading poll"
   },
   "this_poll_could_not_be_saved_check_browser_storage": {
     "indianEnglish": "This poll could not be saved. Check browser storage.",
@@ -1878,24 +1862,24 @@ export const voterCopy = {
     "hinglish": "Vote in 10 seconds, no app needed"
   },
   "movie_night": {
-    "indianEnglish": "Movie night",
-    "hinglish": "Movie night"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "movie_night_on_value": {
-    "indianEnglish": "Movie night on {p1}",
-    "hinglish": "Movie night on {p1}"
+    "indianEnglish": "Watch poll on {p1}",
+    "hinglish": "Watch poll on {p1}"
   },
   "movie_night_results": {
-    "indianEnglish": "Movie night results",
-    "hinglish": "Movie night results"
+    "indianEnglish": "Poll results",
+    "hinglish": "Poll results"
   },
   "back_to_tonight": {
     "indianEnglish": "Back to tonight",
     "hinglish": "Back to tonight"
   },
   "the_movie_night_couldn_t_load_check_your_connection_and_give_it_a": {
-    "indianEnglish": "The movie night couldn’t load. Check your connection and give it another take.",
-    "hinglish": "The movie night couldn’t load. Check your connection and give it another take."
+    "indianEnglish": "The poll couldn’t load. Check your connection and try again.",
+    "hinglish": "The poll couldn’t load. Check your connection and try again."
   },
   "separator_5": {
     "indianEnglish": "↻",
@@ -1946,8 +1930,8 @@ export const profileCopy = {
     "hinglish": "Clear local data"
   },
   "keep_my_movie_nights": {
-    "indianEnglish": "Keep my movie nights",
-    "hinglish": "Keep my movie nights"
+    "indianEnglish": "Keep my polls",
+    "hinglish": "Keep my polls"
   },
   "this_clears_your_local_data_and_device_identity_shared_polls_stay": {
     "indianEnglish": "This clears your local data and device identity. Shared polls stay online, but this device will lose their creator controls and its existing votes. This can’t be undone.",
@@ -1982,24 +1966,24 @@ export const profileCopy = {
     "hinglish": "Tester session brand"
   },
   "same_movie_nights_a_different_brand_for_this_tester_tab": {
-    "indianEnglish": "Same movie nights. A different brand for this tester tab.",
-    "hinglish": "Same movie nights. A different brand for this tester tab."
+    "indianEnglish": "Same polls. A different brand for this tester tab.",
+    "hinglish": "Same polls. A different brand for this tester tab."
   },
   "try_a_different_name": {
     "indianEnglish": "Try a different name",
     "hinglish": "Try a different name"
   },
   "plan_a_movie_night": {
-    "indianEnglish": "Plan a movie night ",
-    "hinglish": "Plan a movie night "
+    "indianEnglish": "Start a poll",
+    "hinglish": "Start a poll"
   },
   "shortlist_a_couple_of_titles_then_ask_the_group_your_movie_nights": {
-    "indianEnglish": "Shortlist a couple of titles, then ask the group. Your movie nights will live here.",
-    "hinglish": "Shortlist a couple of titles, then ask the group. Your movie nights will live here."
+    "indianEnglish": "Shortlist a couple of titles, then ask friends. Your polls will live here.",
+    "hinglish": "Shortlist a couple of titles, then ask friends. Your polls will live here."
   },
   "your_people_one_great_pick": {
-    "indianEnglish": "Your people. One great pick.",
-    "hinglish": "Your people. One great pick."
+    "indianEnglish": "Let friends help you choose.",
+    "hinglish": "Let friends help you choose."
   },
   "finished": {
     "indianEnglish": "Finished",
@@ -2010,16 +1994,16 @@ export const profileCopy = {
     "hinglish": "Open"
   },
   "movie_nights": {
-    "indianEnglish": "movie nights",
-    "hinglish": "movie nights"
+    "indianEnglish": "polls",
+    "hinglish": "polls"
   },
   "movie_night": {
-    "indianEnglish": "movie night",
-    "hinglish": "movie night"
+    "indianEnglish": "poll",
+    "hinglish": "poll"
   },
   "earlier_movie_nights": {
-    "indianEnglish": "Earlier movie nights",
-    "hinglish": "Earlier movie nights"
+    "indianEnglish": "Unnamed polls",
+    "hinglish": "Unnamed polls"
   },
   "loading_your_polls": {
     "indianEnglish": "Loading your polls",
@@ -2034,8 +2018,8 @@ export const profileCopy = {
     "hinglish": "A little intermission."
   },
   "my_polls": {
-    "indianEnglish": "My polls",
-    "hinglish": "My polls"
+    "indianEnglish": "Your polls",
+    "hinglish": "Your polls"
   },
   "find_a_favourite": {
     "indianEnglish": "Find a favourite ",
@@ -2114,28 +2098,28 @@ export const profileCopy = {
     "hinglish": "Cancel editing"
   },
   "good_company_great_taste": {
-    "indianEnglish": "Good company. Great taste.",
-    "hinglish": "Good company. Great taste."
+    "indianEnglish": "Great picks. Great taste.",
+    "hinglish": "Great picks. Great taste."
   },
   "separator": {
     "indianEnglish": ".",
     "hinglish": "."
   },
   "your_movie_nights": {
-    "indianEnglish": "Your movie nights",
-    "hinglish": "Your movie nights"
+    "indianEnglish": "Your polls",
+    "hinglish": "Your polls"
   },
   "your_little_cinema_corner": {
     "indianEnglish": "YOUR FILM CORNER",
     "hinglish": "APNA FILM CORNER"
   },
   "your_first_shared_pick_belongs_here": {
-    "indianEnglish": "Your first shared pick belongs here.",
-    "hinglish": "Your first shared pick belongs here."
+    "indianEnglish": "Your first finished poll belongs here.",
+    "hinglish": "Your first finished poll belongs here."
   },
   "no_plans_in_motion_start_something_good": {
-    "indianEnglish": "No plans in motion. Start something good.",
-    "hinglish": "No plans in motion. Start something good."
+    "indianEnglish": "No open polls. Start with a shortlist.",
+    "hinglish": "No open polls. Start with a shortlist."
   },
   "closes_value": {
     "indianEnglish": "Closes {p1}",
@@ -2154,8 +2138,8 @@ export const profileCopy = {
     "hinglish": "friend has"
   },
   "no_votes_this_time_another_night_awaits": {
-    "indianEnglish": "No votes this time. Another night awaits.",
-    "hinglish": "No votes this time. Another night awaits."
+    "indianEnglish": "No votes this time. Start another poll.",
+    "hinglish": "No votes this time. Start another poll."
   },
   "tonight_value": {
     "indianEnglish": "Tonight: {p1}",
@@ -2166,8 +2150,8 @@ export const profileCopy = {
     "hinglish": "Browser storage couldn’t be cleared. Please try again."
   },
   "your_movie_nights_couldn_t_load_check_your_connection_and_try_aga": {
-    "indianEnglish": "Your movie nights couldn’t load. Check your connection and try again.",
-    "hinglish": "Your movie nights couldn’t load. Check your connection and try again."
+    "indianEnglish": "Your polls couldn’t load. Check your connection and try again.",
+    "hinglish": "Your polls couldn’t load. Check your connection and try again."
   },
   "local_demo_mode": {
     "indianEnglish": "local demo mode",
@@ -2454,8 +2438,8 @@ export const resultsCopy = {
     "hinglish": "Tonight:"
   },
   "the_group_has_spoken": {
-    "indianEnglish": "THE GROUP HAS SPOKEN",
-    "hinglish": "THE GROUP HAS SPOKEN"
+    "indianEnglish": "Your friends have picked",
+    "hinglish": "Your friends have picked"
   },
   "and_tonight_goes_to": {
     "indianEnglish": "And tonight goes to…",
@@ -2478,8 +2462,8 @@ export const resultsCopy = {
     "hinglish": "Cards ready. Download a size, or share the result link on WhatsApp."
   },
   "value_the_group_has_decided": {
-    "indianEnglish": "{p1} — the group has decided.",
-    "hinglish": "{p1} — the group has decided."
+    "indianEnglish": "{p1} — friends have picked.",
+    "hinglish": "{p1} — friends have picked."
   },
   "could_not_render_the_cards_please_try_again": {
     "indianEnglish": "Could not render the cards. Please try again.",
@@ -2506,8 +2490,8 @@ export const resultsCopy = {
     "hinglish": "{p1}h "
   },
   "group_streak": {
-    "indianEnglish": "{group} · {count} movie nights together",
-    "hinglish": "{group} · {count} movie nights together"
+    "indianEnglish": "{group} · {count} completed polls",
+    "hinglish": "{group} · {count} completed polls"
   }
 } as const;
 export const titleCopy = {
@@ -2892,8 +2876,8 @@ export const shareCardCopy = {
     "hinglish": "India · Availability is illustrative"
   },
   "your_next_movie_night": {
-    "indianEnglish": "your next movie night",
-    "hinglish": "your next movie night"
+    "indianEnglish": "your next watch",
+    "hinglish": "your next watch"
   },
   "on": {
     "indianEnglish": "on ",
@@ -3066,8 +3050,8 @@ export const pollErrorsCopy = {
     "hinglish": "Could not allocate a poll link. Try again."
   },
   "movie_night": {
-    "indianEnglish": "Movie night",
-    "hinglish": "Movie night"
+    "indianEnglish": "What should I watch?",
+    "hinglish": "What should I watch?"
   },
   "voter": {
     "indianEnglish": "Voter",
@@ -3140,12 +3124,12 @@ export const pollErrorsCopy = {
 } as const;
 export const brandCopy = {
   "dekho_tagline": {
-    "indianEnglish": "What shall we watch? Sorted.",
-    "hinglish": "What shall we watch? Sorted."
+    "indianEnglish": "What should I watch? Sorted.",
+    "hinglish": "What should I watch? Sorted."
   },
   "watchadda_tagline": {
-    "indianEnglish": "Your group’s film corner.",
-    "hinglish": "Your group’s film corner."
+    "indianEnglish": "Find your next watch.",
+    "hinglish": "Find your next watch."
   }
 } as const;
 export const labelsCopy = {
@@ -3261,8 +3245,8 @@ export const checkinCopy = {
     "hinglish": "Your check-in is saved."
   },
   "verdict": {
-    "indianEnglish": "Group verdict",
-    "hinglish": "Group verdict"
+    "indianEnglish": "Friends’ verdict",
+    "hinglish": "Friends’ verdict"
   },
   "summary": {
     "indianEnglish": "{watched} of {total} watched · {loved} loved it",
@@ -3301,8 +3285,8 @@ export const checkinCopy = {
     "hinglish": "Loading check-ins"
   },
   "empty": {
-    "indianEnglish": "The group has not checked in yet.",
-    "hinglish": "The group has not checked in yet."
+    "indianEnglish": "No friends have checked in yet.",
+    "hinglish": "No friends have checked in yet."
   },
   "prepare": {
     "indianEnglish": "Making your verdict cards",
@@ -3325,8 +3309,8 @@ export const checkinCopy = {
     "hinglish": "Cards ready. Download an image to attach, or share the link."
   },
   "invalid": {
-    "indianEnglish": "A valid group verdict is required.",
-    "hinglish": "A valid group verdict is required."
+    "indianEnglish": "A valid verdict is required.",
+    "hinglish": "A valid verdict is required."
   },
   "rating": {
     "indianEnglish": "How was it?",

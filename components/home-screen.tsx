@@ -15,14 +15,14 @@ import { dataSource, type Mood, type Provider, type Title } from '@/lib/data';
 import { greeting, homeSelections, offerLabel } from '@/lib/discovery';
 import { usePrototype } from '@/lib/store';
 import { track } from '@/lib/analytics';
-import { getOpenPoll, type OpenPollSummary } from '@/lib/polls';
+import { getOpenPoll, pollStore, type OpenPollSummary } from '@/lib/polls';
 import { Button, SectionHeader, Sheet, Toast } from '@/components/ui';
 import { ShortlistButton } from '@/components/shortlist-button';
 import { TitleCard } from '@/components/title-card';
 import { PosterLink } from '@/components/poster-transition';
 const moodItems: { name: Mood; icon: typeof Laugh; color: string }[] = [{ name: 'Laugh', icon: Laugh, color: '#FFCA66' }, { name: 'Edge-of-seat', icon: Zap, color: '#FF88A8' }, { name: 'Family', icon: Users, color: '#7DDAFF' }, { name: 'Feel-good', icon: Heart, color: '#7EE0B9' }, { name: 'Mind-bender', icon: Brain, color: '#C6AAFF' }];
 export function HomeScreen({ titles, providers }: { titles: Title[]; providers: Provider[] }) {
-  const prefs = usePrototype((s) => s.prefs); const reduced = useReducedMotion();
+  const prefs = usePrototype((s) => s.prefs); const hasCreatedPoll = usePrototype((s) => s.hasCreatedPoll); const reduced = useReducedMotion();
   const [hello, setHello] = useState(() => greeting(prefs.name, new Date(), toneForLanguages(prefs.languages))); const [index, setIndex] = useState(0); const [paused, setPaused] = useState(false);
   const [mood, setMood] = useState<Mood | null>(null); const [picks, setPicks] = useState<Title[] | null>(null); const [moodError, setMoodError] = useState(false);
   const [toast, setToast] = useState(''); const [poll, setPoll] = useState<OpenPollSummary | null>(null);
@@ -31,6 +31,13 @@ export function HomeScreen({ titles, providers }: { titles: Title[]; providers: 
   const swipe = useRef<{ x: number; y: number } | null>(null); const suppressClick = useRef(false);
   const closeMood = useCallback(() => setMood(null), []); const closeToast = useCallback(() => setToast(''), []);
   useEffect(() => { const update = () => setHello(greeting(prefs.name, new Date(), toneForLanguages(prefs.languages))); update(); const timer = setInterval(update, 60_000); return () => clearInterval(timer); }, [prefs.name, prefs.languages]);
+  useEffect(() => {
+    if (hasCreatedPoll) return;
+    let active = true;
+    // Returning creators may have polls from before the persisted milestone was introduced.
+    void pollStore.getMyPolls().then((polls) => { if (active && polls.length) usePrototype.getState().markPollCreated(); }).catch(() => {});
+    return () => { active = false; };
+  }, [hasCreatedPoll]);
   useEffect(() => { let active = true; getOpenPoll().then((p) => { if (active) setPoll(p); }); return () => { active = false; }; }, []);
   useEffect(() => {
     if (reduced || paused || mood || hero.length < 2) return;
@@ -51,7 +58,7 @@ export function HomeScreen({ titles, providers }: { titles: Title[]; providers: 
     setMood(null); setToast(formatCopy(homeCopy['value_picks_sorted_open_shortlist_to_see_them'], { p1: picks.length }));
   }
   const rail = (name: string, items: Title[], eyebrow?: string, railPrefs = prefs) => <section className="discovery-section" key={name}><SectionHeader title={name} eyebrow={eyebrow}/>{items.length ? <LazyRail><div className="movie-rail">{items.map((title) => <TitleCard key={title.id} title={title} providers={providers} prefs={railPrefs}/>)}</div></LazyRail> : <div className="rail-empty"><p>{formatCopy(homeCopy['no_picks_here_just_yet_try_another_language'])}</p><Link href="/welcome?edit=services">{formatCopy(homeCopy['edit_your_preferences'])}<ArrowRight size={14}/></Link></div>}</section>;
-  return <div className="tonight-home"><div className="tonight-greeting"><div><p className="eyebrow">{formatCopy(homeCopy['less_scrolling_more_cinema'])}</p><h1>{hello}</h1></div><Link className="icon-button" href="/search" aria-label={formatCopy(homeCopy['search_titles'])}><Search size={21}/></Link></div>
+  return <div className="tonight-home">{!hasCreatedPoll && <p className="core-line">{formatCopy(commonCopy.core_line)}</p>}<div className="tonight-greeting"><div><p className="eyebrow">{formatCopy(homeCopy['less_scrolling_more_cinema'])}</p><h1>{hello}</h1></div><Link className="icon-button" href="/search" aria-label={formatCopy(homeCopy['search_titles'])}><Search size={21}/></Link></div>
     <HomeCheckins titles={titles}/>
     {selected ? <section className="hero-carousel" aria-roledescription="carousel" aria-label={formatCopy(homeCopy['tonight_s_picks'])} onFocusCapture={() => setPaused(true)}>
       <div className="hero-feature" style={{ '--hero-a': selected.palette[0], '--hero-b': selected.palette[1] } as CSSProperties} onPointerDown={(event) => { swipe.current = { x: event.clientX, y: event.clientY }; suppressClick.current = false; }} onPointerUp={(event) => { if (!swipe.current) return; const dx = event.clientX - swipe.current.x, dy = event.clientY - swipe.current.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { suppressClick.current = true; setPaused(true); advance(dx < 0 ? 1 : -1); } swipe.current = null; }} onPointerCancel={() => { swipe.current = null; }} onClickCapture={(event) => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); suppressClick.current = false; } }}>

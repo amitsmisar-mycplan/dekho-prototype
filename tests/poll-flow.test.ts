@@ -34,6 +34,23 @@ describe('local poll creation and portable previews', () => {
     const poll = await pollStore.createPoll(input()); expect(poll.id).toHaveLength(8); expect(await pollStore.getPoll(poll.id)).toEqual(poll); expect(await pollStore.getResults(poll.id)).toEqual({ vikram: 0, kaithi: 0 });
     expect(poll.titleIds).toEqual(['vikram', 'kaithi']);
   });
+  it('creates an unnamed poll, defaults its title and preserves the absent group in the link', async () => {
+    const poll = await pollStore.createPoll({ ...input(), name: undefined, groupName: undefined });
+    expect(poll.name).toBe('What should I watch?');
+    expect(poll.groupName).toBeUndefined();
+    expect(await pollStore.getPoll(poll.id)).toEqual(poll);
+    expect(decodePoll(encodePoll(poll), poll.id)?.groupName).toBeUndefined();
+    const blank = await pollStore.createPoll({ ...input(), groupName: '   ' });
+    expect(blank.groupName).toBe('');
+  });
+  it('persists the first-poll milestone independently of any group name', async () => {
+    const saved = storage(), store = createPrototypeStore(saved);
+    expect(store.getState().hasCreatedPoll).toBe(false);
+    store.getState().markPollCreated();
+    const restored = createPrototypeStore(saved); await restored.persist.rehydrate();
+    expect(restored.getState().hasCreatedPoll).toBe(true);
+    expect(restored.getState().groupNames).toEqual([]);
+  });
   it('rejects too few/many picks, unknown titles, old deadlines and oversized text', async () => {
     for (const change of [{ titleIds: ['vikram'] }, { titleIds: ['vikram', 'kaithi', 'panchayat', 'jailer', 'aavesham'] }, { titleIds: ['vikram', 'unknown'] }, { deadline: '2000-01-01' }, { name: 'x'.repeat(81) }, { note: 'x'.repeat(241) }]) await expect(pollStore.createPoll({ ...input(), ...change })).rejects.toThrow();
   });
@@ -46,9 +63,9 @@ describe('local poll creation and portable previews', () => {
     vi.stubGlobal('localStorage', storage()); const imported = await pollStore.importPoll(decoded); expect(imported.votes).toEqual({}); expect(imported.titleIds).toEqual(poll.titleIds);
     await pollStore.castVote(imported.id, 'two', 'kaithi'); await pollStore.importPoll(decoded); expect(await pollStore.getResults(imported.id)).toEqual({ vikram: 0, kaithi: 1 });
   });
-  it('uses local weekday and explicit future cutoff choices', () => {
+  it('uses the fixed default poll name and explicit future cutoff choices', () => {
     const now = new Date(2026, 10, 13, 20, 0);
-    expect(defaultPollName(now)).toBe('Friday movie night');
+    expect(defaultPollName()).toBe('What should I watch?');
     expect(deadlineFor('30', now).getTime() - now.getTime()).toBe(1800000);
     expect(deadlineFor('60', now).getTime() - now.getTime()).toBe(3600000);
     expect(deadlineFor('tonight', now).getHours()).toBe(21);

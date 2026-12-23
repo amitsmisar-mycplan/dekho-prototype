@@ -24,12 +24,10 @@ export function pollPath(poll: PollSnapshot, result = false) { return cloudPolls
 /** Both sharing surfaces use the voting path, including the portable demo snapshot. */
 export function pollShareLinks(poll: PollSnapshot, origin: string) {
   const votingLink = `${origin}${pollPath(poll)}`;
-  const message = poll.groupName
-    ? formatCopy(pollCreateCopy['value_vote_for_tonight_s_picture_value'], { p1: poll.groupName, p2: votingLink })
-    : formatCopy(pollCreateCopy['vote_for_tonight_s_picture_value'], { p2: votingLink });
+  const message = formatCopy(pollCreateCopy.whatsapp_message, { link: votingLink });
   return { votingLink, whatsappHref: `https://wa.me/?text=${encodeURIComponent(message)}` };
 }
-export function defaultPollName(now = new Date()) { return formatCopy(pollCreateCopy['value_movie_night'], { p1: now.toLocaleDateString('en-IN', { weekday: 'long' }) }); }
+export function defaultPollName() { return formatCopy(pollCreateCopy['movie_night']); }
 export function deadlineFor(choice: string, now = new Date(), custom = '') {
   if (choice === 'custom') return new Date(custom);
   if (choice === 'tonight') { const date = new Date(now); date.setHours(21, 0, 0, 0); return date; }

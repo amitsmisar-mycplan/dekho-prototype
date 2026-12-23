@@ -11,6 +11,14 @@ function mock() {
 }
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.resetModules(); });
 describe('Supabase PollStore boundary', () => {
+  it('creates a poll without a group and sends the empty group to the RPC', async () => {
+    const { client, store } = mock();
+    client.rpc.mockResolvedValue({ data: { ...poll, name: 'What should I watch?', groupName: '' }, error: null });
+    const result = await store.createPoll({ titleIds: poll.titleIds, deadline: poll.deadline, creator: poll.creator, expectedVoters: 0 });
+    expect(result.groupName).toBe('');
+    expect(result.name).toBe('What should I watch?');
+    expect(client.rpc).toHaveBeenCalledWith('create_poll', expect.objectContaining({ p_name: 'What should I watch?', p_group_name: '' }));
+  });
   it('reads creator history through the capability-scoped RPC without accepting a device argument', async () => {
     const { client, store } = mock(); client.rpc.mockResolvedValue({ data: [poll], error: null });
     expect((await store.getMyPolls()).map((p) => p.id)).toEqual([poll.id]);
