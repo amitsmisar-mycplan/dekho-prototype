@@ -1527,3 +1527,12 @@ a.text-action,a.wordmark { display:inline-flex; align-items:center; }
 .poll-share-link .field-label { margin:4px 0 6px; }
 .poll-voting-link { padding:12px; min-height:44px; border:1px solid #ffffff25; border-radius:12px; color:var(--text); font-size:13px; line-height:1.5; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text; }
 .poll-share-status { color:var(--teal); font-size:13px; min-height:20px; }
+
+/* Discovery format filters: native radio groups, full-width 44px targets. */
+.title-format-filter { border:0; margin:12px 0 0; padding:0; min-width:0; }
+.title-format-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
+.title-format-options label { position:relative; cursor:pointer; min-width:0; }
+.title-format-options input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.title-format-options span { display:flex; align-items:center; justify-content:center; min-height:44px; padding:6px 8px; border-radius:10px; color:var(--muted); font-size:13px; font-weight:600; }
+.title-format-options input:checked + span { color:var(--bg); background:var(--marigold); }
+.title-format-options input:focus-visible + span { outline:2px solid var(--teal); outline-offset:2px; }

@@ -1,5 +1,6 @@
 export { selectableLanguages } from './language-options';
 import { canPickTonight, hasAdsOffer, hasOriginalAudio } from './availability';
+import { matchesTitleFilter } from './filters';
 export { canPickTonight, hasAdsOffer, hasOriginalAudio, verifiedAvailability } from './availability';
 
 import { formatCopy } from '@/lib/copy';
@@ -7,9 +8,9 @@ import { catalogCopy } from '@/.generated/copy/catalog';
 import catalogJson from '../../data/catalog.json';
 import providersJson from '../../data/providers.json';
 import { parseCatalog, parseProviders } from './validate';
-import type { CatalogData, CatalogInfo, DataSource, Mood, Provider, ProviderOffer, SimilarTitle, Title, UserPrefs } from './types';
+import type { CatalogData, CatalogInfo, DataSource, Mood, Provider, ProviderOffer, SimilarTitle, Title, TitleFilter, UserPrefs } from './types';
 export { languages, moods } from './types';
-export type { CatalogData, CatalogInfo, DataSource, Language, Mood, Offer, OfferType, Provider, ProviderOffer, SimilarTitle, Title, UserPrefs } from './types';
+export type { CatalogData, CatalogInfo, DataSource, Language, Mood, Offer, OfferType, Provider, ProviderOffer, SimilarTitle, Title, TitleFilter, UserPrefs } from './types';
 
 /** Shared by search and the offline artwork importer; punctuation/diacritics do not change a match. */
 export function normalizeSearch(value: string): string {
@@ -104,12 +105,12 @@ export class JsonDataSource implements DataSource {
     const typeOrder = { stream: 0, free: 1, rent: 2, buy: 3 };
     return structuredClone(offers.sort((a, b) => Number(hasOriginalAudio(title, b)) - Number(hasOriginalAudio(title, a)) || Number(b.onYourServices) - Number(a.onYourServices) || typeOrder[a.type] - typeOrder[b.type] || a.provider.name.localeCompare(b.provider.name, 'en')));
   }
-  async getMoodPicks(mood: Mood, prefs: UserPrefs = {}, limit = 4): Promise<Title[]> {
+  async getMoodPicks(mood: Mood, prefs: UserPrefs = {}, limit = 4, filter: TitleFilter = 'all'): Promise<Title[]> {
     const services = prefs.services ?? [], languages = prefs.languages ?? [];
     const isIncluded = (title: Title) => title.providers.some((offer) => hasOriginalAudio(title, offer) && ((offer.type === 'stream' && services.includes(offer.providerId)) || (offer.type === 'free' && offer.ads === true)));
     const languageMatch = (title: Title) => title.languages.some((language) => languages.includes(language));
     // Selected languages are a hard filter; included/free access ranks first, without hiding alternatives.
-    return structuredClone(this.catalog.titles.filter((title) => canPickTonight(title) && title.moods.includes(mood) && (!prefs.freeOnly || hasAdsOffer(title)) && (!languages.length || languageMatch(title)))
+    return structuredClone(this.catalog.titles.filter((title) => canPickTonight(title) && matchesTitleFilter(title, filter) && (mood === 'Romance' ? title.genres.includes('Romance') : title.moods.includes(mood)) && (!prefs.freeOnly || hasAdsOffer(title)) && (!languages.length || languageMatch(title)))
       .sort((a, b) => Number(isIncluded(b)) - Number(isIncluded(a)) || b.tmdbRating - a.tmdbRating || stableOrder(a, b)).slice(0, limitCount(limit)));
   }
 }

@@ -10,23 +10,26 @@ import { CatalogArtwork } from '@/components/poster/CatalogArtwork';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Search, Sparkles, Laugh, Zap, Users, Heart, Brain } from 'lucide-react';
-import { dataSource, type Mood, type Provider, type Title } from '@/lib/data';
-import { greeting, homeSelections, offerLabel } from '@/lib/discovery';
+import { ArrowLeft, ArrowRight, Search, Sparkles, Laugh, Zap, Users, Heart, Brain, HeartHandshake } from 'lucide-react';
+import { dataSource, type Mood, type Provider, type Title, type TitleFilter } from '@/lib/data';
+import { greeting, homeSelections, offerLabel, seriesToStart } from '@/lib/discovery';
 import { usePrototype } from '@/lib/store';
 import { track } from '@/lib/analytics';
 import { getOpenPoll, pollStore, type OpenPollSummary } from '@/lib/polls';
 import { Button, SectionHeader, Sheet, Toast } from '@/components/ui';
 import { ShortlistButton } from '@/components/shortlist-button';
 import { TitleCard } from '@/components/title-card';
+import { TitleFormatFilter } from '@/components/title-format-filter';
 import { PosterLink } from '@/components/poster-transition';
-const moodItems: { name: Mood; icon: typeof Laugh; color: string }[] = [{ name: 'Laugh', icon: Laugh, color: '#FFCA66' }, { name: 'Edge-of-seat', icon: Zap, color: '#FF88A8' }, { name: 'Family', icon: Users, color: '#7DDAFF' }, { name: 'Feel-good', icon: Heart, color: '#7EE0B9' }, { name: 'Mind-bender', icon: Brain, color: '#C6AAFF' }];
+const moodItems: { name: Mood; icon: typeof Laugh; color: string }[] = [{ name: 'Laugh', icon: Laugh, color: '#FFCA66' }, { name: 'Romance', icon: HeartHandshake, color: '#FF88A8' }, { name: 'Edge-of-seat', icon: Zap, color: '#FF88A8' }, { name: 'Family', icon: Users, color: '#7DDAFF' }, { name: 'Feel-good', icon: Heart, color: '#7EE0B9' }, { name: 'Mind-bender', icon: Brain, color: '#C6AAFF' }];
 export function HomeScreen({ titles, providers }: { titles: Title[]; providers: Provider[] }) {
   const prefs = usePrototype((s) => s.prefs); const hasCreatedPoll = usePrototype((s) => s.hasCreatedPoll); const reduced = useReducedMotion();
   const hello = greeting(toneForLanguages(prefs.languages)); const [index, setIndex] = useState(0); const [paused, setPaused] = useState(false);
+  const [format, setFormat] = useState<TitleFilter>('all');
   const [mood, setMood] = useState<Mood | null>(null); const [picks, setPicks] = useState<Title[] | null>(null); const [moodError, setMoodError] = useState(false);
   const [toast, setToast] = useState(''); const [poll, setPoll] = useState<OpenPollSummary | null>(null);
   const { hero, included, eligible, trending, free } = homeSelections(titles, prefs);
+  const series = seriesToStart(titles, prefs);
   const selected = hero[index % Math.max(hero.length, 1)]; const heroKey = hero.map((t) => t.id).join('|');
   const swipe = useRef<{ x: number; y: number } | null>(null); const suppressClick = useRef(false);
   const closeMood = useCallback(() => setMood(null), []); const closeToast = useCallback(() => setToast(''), []);
@@ -46,9 +49,11 @@ export function HomeScreen({ titles, providers }: { titles: Title[]; providers: 
   useEffect(() => {
     if (!mood) return;
     let active = true; setPicks(null); setMoodError(false);
-    dataSource.getMoodPicks(mood, prefs, 4).then((items) => { if (active) setPicks(items); }).catch(() => { if (active) setMoodError(true); });
+    dataSource.getMoodPicks(mood, prefs, 4, format).then((items) => { if (active) setPicks(items); }).catch(() => { if (active) setMoodError(true); });
     return () => { active = false; };
-  }, [mood, prefs]);
+  }, [mood, prefs, format]);
+  function openMood(next: Mood) { setPicks(null); setMoodError(false); setFormat('all'); setMood(next); }
+  function changeFormat(next: TitleFilter) { if (next !== format) { setPicks(null); setMoodError(false); setFormat(next); } }
   function advance(direction: number) { setIndex((n) => (n + direction + hero.length) % hero.length); }
   function fillShortlist() {
     if (!picks || picks.length < 2) return;
@@ -68,13 +73,14 @@ export function HomeScreen({ titles, providers }: { titles: Title[]; providers: 
       </div>
       {hero.length > 1 && <div className="carousel-controls"><button className="icon-button" aria-label={formatCopy(homeCopy['previous_pick'])} onClick={() => { setPaused(true); advance(-1); }}><ArrowLeft size={16}/></button><div className="carousel-dots">{hero.map((title, i) => <button key={title.id} aria-label={formatCopy(homeCopy['show_pick_value_value'], { p1: i + 1, p2: title.title })} aria-current={selected.id === title.id ? 'true' : undefined} onClick={() => { setIndex(i); setPaused(true); }}><span className={selected.id === title.id ? 'current' : ''}/></button>)}</div><button className="icon-button" aria-label={formatCopy(homeCopy['next_pick'])} onClick={() => { setPaused(true); advance(1); }}><ArrowRight size={16}/></button></div>}
     </section> : <div className="home-empty"><Sparkles size={30}/><h2>{formatCopy(homeCopy['your_next_favourite_is_out_there'])}</h2><p>{prefs.freeOnly ? formatCopy(homeCopy['no_free_picks_in_your_selected_languages_yet_our_sample_catalog_i']) : formatCopy(homeCopy['no_titles_match_this_mix_of_services_and_languages_yet'])}</p><Link className="button button-secondary" href="/welcome?edit=services">{formatCopy(homeCopy['adjust_my_preferences'])}</Link></div>}
-    <section className="discovery-section mood-start"><SectionHeader eyebrow={formatCopy(homeCopy['skip_the_kuch_bhi'])} title={formatCopy(homeCopy['tonight_we_want'])}/><div className="mood-row">{moodItems.map(({ name, icon: Icon, color }) => <button className="mood-chip" key={name} style={{ '--mood-color': color } as CSSProperties} aria-pressed={mood === name} onClick={() => setMood(name)}><Icon size={17}/>{formatCopy(labelsCopy[name])}</button>)}</div></section>
+    <section className="discovery-section mood-start"><SectionHeader eyebrow={formatCopy(homeCopy['skip_the_kuch_bhi'])} title={formatCopy(homeCopy['tonight_we_want'])}/><div className="mood-row">{moodItems.map(({ name, icon: Icon, color }) => <button className="mood-chip" key={name} style={{ '--mood-color': color } as CSSProperties} aria-pressed={mood === name} onClick={() => openMood(name)}><Icon size={17}/>{formatCopy(labelsCopy[name])}</button>)}</div></section>
+    {series.length >= 3 && rail(formatCopy(homeCopy.series_to_start), series)}
     {prefs.freeOnly && free.length < 8 && <div className="rail-empty" role="status"><p>{formatCopy(homeCopy.free_sparse)}</p><Link href="/welcome?edit=services">{formatCopy(homeCopy['adjust_my_preferences'])}</Link></div>}
     {!prefs.freeOnly && rail(formatCopy(homeCopy['on_your_services']), included, formatCopy(homeCopy['already_in_your_corner']))}
     {rail(formatCopy(homeCopy.free_tonight_ads), free, undefined, { ...prefs, freeOnly: true })}
     {prefs.languages.map((language) => rail(formatCopy(homeCopy['value_you_ll_love'], { p1: language }), eligible.filter((t) => t.languages.includes(language as Title['originalLanguage']))))}
     {rail(formatCopy(homeCopy['trending_this_week']), trending, formatCopy(homeCopy['in_the_spotlight']))}
     {poll && <Link className="open-poll-banner" href={`/p/${poll.id}`}>{poll.votes} {formatCopy(homeCopy['of'])}{poll.expectedVoters} {formatCopy(homeCopy['voted_closes'])}{new Date(poll.deadline).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}<ArrowRight size={16}/></Link>}
-    <Sheet open={Boolean(mood)} onClose={closeMood} title={formatCopy(homeCopy['value_sorted'], { p1: mood ?? formatCopy(homeCopy['tonight']) })}><p className="muted">{formatCopy(homeCopy['a_few_contenders_for_the_group'])}</p>{moodError ? <p className="empty-state">{formatCopy(homeCopy['the_picks_didn_t_load_close_this_sheet_and_give_it_another_try'])}</p> : !picks ? <div className="mood-grid">{[0, 1].map((n) => <div key={n} className="poster skeleton" role="status" aria-label={formatCopy(homeCopy['loading_pick'])}/>)}</div> : picks.length ? <><div className="mood-grid">{picks.map((title) => <TitleCard key={title.id} title={title} providers={providers} prefs={prefs} onNavigate={closeMood}/>)}</div>{picks.length < 4 && <p className="prototype-note">{formatCopy(homeCopy['just'])}{picks.length} {formatCopy(homeCopy['matching'])}{picks.length === 1 ? formatCopy(commonCopy['pick']) : formatCopy(commonCopy['picks'])} {formatCopy(homeCopy['in_this_small_catalog'])}</p>}<Button disabled={picks.length < 2} onClick={fillShortlist}>{formatCopy(homeCopy['put_these_to_the_group'])}<ArrowRight size={16}/></Button><p className="prototype-note">{picks.length < 2 ? formatCopy(homeCopy['a_group_shortlist_needs_at_least_two_picks']) : formatCopy(homeCopy['replaces_your_current_shortlist_then_ask_the_group'])}</p></> : <div className="empty-state"><h3>{formatCopy(homeCopy['thoda_sa_plot_twist'])}</h3><p>{formatCopy(homeCopy['no'])}{mood?.toLowerCase()} {formatCopy(homeCopy['picks_match_these_preferences_yet'])}</p><Link href="/welcome?edit=services" className="button button-secondary" onClick={closeMood}>{formatCopy(homeCopy['try_other_languages'])}</Link></div>}</Sheet><Toast message={toast} onClose={closeToast}/>
+    <Sheet open={Boolean(mood)} onClose={closeMood} title={formatCopy(homeCopy['value_sorted'], { p1: mood ?? formatCopy(homeCopy['tonight']) })}><p className="muted">{formatCopy(homeCopy['a_few_contenders_for_the_group'])}</p><TitleFormatFilter value={format} onChange={changeFormat}/>{moodError ? <p className="empty-state">{formatCopy(homeCopy['the_picks_didn_t_load_close_this_sheet_and_give_it_another_try'])}</p> : !picks ? <div className="mood-grid">{[0, 1].map((n) => <div key={n} className="poster skeleton" role="status" aria-label={formatCopy(homeCopy['loading_pick'])}/>)}</div> : picks.length ? <><div className="mood-grid">{picks.map((title) => <TitleCard key={title.id} title={title} providers={providers} prefs={prefs} onNavigate={closeMood}/>)}</div>{picks.length < 4 && <p className="prototype-note">{formatCopy(homeCopy['just'])}{picks.length} {formatCopy(homeCopy['matching'])}{picks.length === 1 ? formatCopy(commonCopy['pick']) : formatCopy(commonCopy['picks'])} {formatCopy(homeCopy['in_this_small_catalog'])}</p>}<Button disabled={picks.length < 2} onClick={fillShortlist}>{formatCopy(homeCopy['put_these_to_the_group'])}<ArrowRight size={16}/></Button><p className="prototype-note">{picks.length < 2 ? formatCopy(homeCopy['a_group_shortlist_needs_at_least_two_picks']) : formatCopy(homeCopy['replaces_your_current_shortlist_then_ask_the_group'])}</p></> : <div className="empty-state"><h3>{formatCopy(homeCopy['thoda_sa_plot_twist'])}</h3><p>{format === 'all' ? <>{formatCopy(homeCopy['no'])}{mood?.toLowerCase()} {formatCopy(homeCopy['picks_match_these_preferences_yet'])}</> : formatCopy(homeCopy.no_picks_for_format)}</p>{format !== 'all' ? <Button variant="secondary" onClick={() => changeFormat('all')}>{formatCopy(commonCopy.show_all_formats)}</Button> : <Link href="/welcome?edit=services" className="button button-secondary" onClick={closeMood}>{formatCopy(homeCopy['try_other_languages'])}</Link>}</div>}</Sheet><Toast message={toast} onClose={closeToast}/>
   </div>;
 }

@@ -1,7 +1,8 @@
 export const languages = ['Hindi', 'English', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Bengali', 'Marathi'] as const;
 export type Language = typeof languages[number];
-export const moods = ['Laugh', 'Edge-of-seat', 'Family', 'Feel-good', 'Mind-bender', 'Drama night'] as const;
+export const moods = ['Laugh', 'Edge-of-seat', 'Family', 'Feel-good', 'Mind-bender', 'Drama night', 'Romance'] as const;
 export type Mood = typeof moods[number];
+export type TitleFilter = 'all' | 'movie' | 'series';
 export type OfferType = 'stream' | 'rent' | 'buy' | 'free';
 export interface Provider { languageAffinity?: Language[]; id: string; name: string; color: string; homepageUrl: string; verifiedAt: string | null }
 export interface Offer { ads?: boolean; languages?: Language[]; providerId: string; type: OfferType; priceInr?: number; deepLink?: string; verifiedAt: string | null }
@@ -51,7 +52,7 @@ export interface DataSource {
   getTitle(slug: string): Promise<Title | null>;
   getSimilar(id: string, limit?: number): Promise<SimilarTitle[]>;
   getProviders(id: string, userServices?: readonly string[]): Promise<ProviderOffer[]>;
-  getMoodPicks(mood: Mood, userPrefs?: UserPrefs, limit?: number): Promise<Title[]>;
+  getMoodPicks(mood: Mood, userPrefs?: UserPrefs, limit?: number, filter?: TitleFilter): Promise<Title[]>;
   listTitles(): Promise<Title[]>;
   listProviders(): Promise<Provider[]>;
   getCatalogInfo(): Promise<CatalogInfo>;
