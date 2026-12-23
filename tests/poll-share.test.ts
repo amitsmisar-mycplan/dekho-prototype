@@ -17,13 +17,26 @@ describe('poll share links', () => {
     const url = new URL(whatsappHref);
     expect(url.origin + url.pathname).toBe('https://wa.me/');
     expect(votingLink).toBe(link);
-    expect(url.searchParams.get('text')).toBe(`Stuck on what to watch. Pick one for me? 🎬 ${link}`);
+    expect(url.searchParams.get('text')).toBe(`Movie night. Vote here 🎬 ${link}`);
     expect(whatsappHref).toContain(encodeURIComponent(link));
     expect(whatsappHref).not.toContain(encodeURIComponent(pollPath(poll, true)));
     for (const groupName of [undefined, '', '   ', 'College gang']) {
       const unnamed = pollShareLinks({ ...poll, groupName }, origin);
-      expect(new URL(unnamed.whatsappHref).searchParams.get('text')).toBe(`Stuck on what to watch. Pick one for me? 🎬 ${unnamed.votingLink}`);
+      expect(new URL(unnamed.whatsappHref).searchParams.get('text')).toBe(`Movie night. Vote here 🎬 ${unnamed.votingLink}`);
     }
+  });
+
+  it.each([
+    ['Help me pick what to watch', 'Help me pick what to watch.'],
+    ['What should we watch together?', 'What should we watch together?'],
+    ['Friday picks!', 'Friday picks!'],
+    ['Something light.', 'Something light.'],
+    ['Any ideas…', 'Any ideas…'],
+    ['“What next?”', '“What next?”'],
+    ['Custom & clever', 'Custom & clever.'],
+  ])('uses the saved title %s and only adds missing terminal punctuation', (name, punctuated) => {
+    const edited = pollShareLinks({ ...poll, name, note: 'A private typed note' }, origin);
+    expect(new URL(edited.whatsappHref).searchParams.get('text')).toBe(`${punctuated} Vote here 🎬 ${edited.votingLink}`);
   });
 
   it('renders a real WhatsApp anchor and the entire voting URL before the tap', () => {

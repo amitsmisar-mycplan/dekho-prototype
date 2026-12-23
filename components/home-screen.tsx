@@ -23,14 +23,13 @@ import { PosterLink } from '@/components/poster-transition';
 const moodItems: { name: Mood; icon: typeof Laugh; color: string }[] = [{ name: 'Laugh', icon: Laugh, color: '#FFCA66' }, { name: 'Edge-of-seat', icon: Zap, color: '#FF88A8' }, { name: 'Family', icon: Users, color: '#7DDAFF' }, { name: 'Feel-good', icon: Heart, color: '#7EE0B9' }, { name: 'Mind-bender', icon: Brain, color: '#C6AAFF' }];
 export function HomeScreen({ titles, providers }: { titles: Title[]; providers: Provider[] }) {
   const prefs = usePrototype((s) => s.prefs); const hasCreatedPoll = usePrototype((s) => s.hasCreatedPoll); const reduced = useReducedMotion();
-  const [hello, setHello] = useState(() => greeting(prefs.name, new Date(), toneForLanguages(prefs.languages))); const [index, setIndex] = useState(0); const [paused, setPaused] = useState(false);
+  const hello = greeting(toneForLanguages(prefs.languages)); const [index, setIndex] = useState(0); const [paused, setPaused] = useState(false);
   const [mood, setMood] = useState<Mood | null>(null); const [picks, setPicks] = useState<Title[] | null>(null); const [moodError, setMoodError] = useState(false);
   const [toast, setToast] = useState(''); const [poll, setPoll] = useState<OpenPollSummary | null>(null);
   const { hero, included, eligible, trending, free } = homeSelections(titles, prefs);
   const selected = hero[index % Math.max(hero.length, 1)]; const heroKey = hero.map((t) => t.id).join('|');
   const swipe = useRef<{ x: number; y: number } | null>(null); const suppressClick = useRef(false);
   const closeMood = useCallback(() => setMood(null), []); const closeToast = useCallback(() => setToast(''), []);
-  useEffect(() => { const update = () => setHello(greeting(prefs.name, new Date(), toneForLanguages(prefs.languages))); update(); const timer = setInterval(update, 60_000); return () => clearInterval(timer); }, [prefs.name, prefs.languages]);
   useEffect(() => {
     if (hasCreatedPoll) return;
     let active = true;

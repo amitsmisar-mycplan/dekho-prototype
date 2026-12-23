@@ -342,7 +342,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | home | value_picks_sorted_open_shortlist_to_see_them | {p1} picks sorted. Open Shortlist to see them. | {p1} picks sorted. Open Shortlist to see them. |
 | home | cast | Cast | Cast |
 | home | director | Director | Director |
-| home | value_valuevalue_kya_plan_hai | {p1} {p2}{p3}. What should I watch? | {p1} {p2}{p3}. Kya dekhoon? |
+| home | watching_today | What are you watching today? | Aaj kya dekhna hai? |
 | home | late_night | late night | late night |
 | home | on_your_value | On your {p1} | On your {p1} |
 | home | free_on_value | Free on {p1} | Free on {p1} |
@@ -392,7 +392,12 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | welcome | what_do_you_watch_in | Which languages do you watch in? | Which languages do you watch in? |
 | welcome | which_apps_do_you_pay_for | Which OTT apps do you use? | Which OTT apps do you use? |
 | welcome | ready_title | Ready. Let’s choose a film. | Ready. Chalo, kya dekhein? |
-| pollCreate | whatsapp_message | Stuck on what to watch. Pick one for me? 🎬 {link} | Stuck on what to watch. Pick one for me? 🎬 {link} |
+| pollCreate | purpose_question | What's this poll for? | What's this poll for? |
+| pollCreate | purpose_solo | Help me pick | Help me pick |
+| pollCreate | purpose_together | We're watching together | We're watching together |
+| pollCreate | together_poll_name | What should we watch together? | What should we watch together? |
+| pollCreate | together_note_placeholder | e.g. Snacks are sorted, just need a film | e.g. Snacks are sorted, just need a film |
+| pollCreate | whatsapp_message | {name} Vote here 🎬 {link} | {name} Vote here 🎬 {link} |
 | pollCreate | create_poll | Create poll | Create poll |
 | pollCreate | poll_ready | Poll ready | Poll ready |
 | pollCreate | see_live_results | See live results | See live results |
@@ -408,10 +413,10 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | pollCreate | thumbs_up_or_down_no_app_no_signup | Thumbs up or down. No app. No signup. | Thumbs up or down. No app. No signup. |
 | pollCreate | choose_a_deadline | Choose a deadline | Choose a deadline |
 | pollCreate | closes_value | Closes {p1} | Closes {p1} |
-| pollCreate | movie_night | What should I watch? | What should I watch? |
+| pollCreate | movie_night | Help me pick what to watch | Help me pick what to watch |
 | pollCreate | your_friends_will_see | YOUR FRIENDS WILL SEE | YOUR FRIENDS WILL SEE |
 | pollCreate | live_voter_preview | Live voter preview | Live voter preview |
-| pollCreate | snacks_are_sorted_you_choose_the_film | Help me pick something to watch. | Help me pick something to watch. |
+| pollCreate | solo_note_placeholder | e.g. Something light, I've had a long day | e.g. Something light, I've had a long day |
 | pollCreate | optional | (optional) | (optional) |
 | pollCreate | a_little_note | A little note  | A little note  |
 | pollCreate | choose_a_time_that_s_still_ahead_of_us | Choose a time in the future. | Choose a time in the future. |
@@ -428,7 +433,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | pollCreate | find_tonight_s_picks | Find tonight’s picks | Find tonight’s picks |
 | pollCreate | add_2_4_catalog_titles_to_your_shortlist | Add 2–4 catalogue titles to your shortlist. | Add 2–4 catalogue titles to your shortlist. |
 | pollCreate | start_with_two_good_options | Start with two good options. | Start with two good options. |
-| pollCreate | your_picks_their_vote_sorted | Your shortlist. Friends help you choose. | Your shortlist. Friends help you choose. Bas, sorted. |
+| pollCreate | your_picks_their_vote_sorted | Your shortlist. Your friends’ votes. | Your shortlist. Friends vote. Bas, sorted. |
 | pollCreate | ask_the_group | Ask friends | Ask friends |
 | pollCreate | less_debate_more_movie | LESS SCROLLING. MORE WATCHING. | LESS SCROLLING. MORE WATCHING. |
 | pollCreate | tonight |  Tonight |  Tonight |
@@ -483,12 +488,12 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | voter | up |  up ·  |  up ·  |
 | voter | waiting_for_votes | Waiting for votes… | Waiting for votes… |
 | voter | the_race_is_on | The race is on | The race is on |
-| voter | the_group_has_spoken | Your friends have picked | Your friends have picked |
+| voter | the_group_has_spoken | The votes are in | The votes are in |
 | voter | live_tally | Live tally | Live tally |
 | voter | thumbs_up_for_yes_down_for_not_tonight | Thumbs up to recommend. Down to skip. | Thumbs up to recommend. Down to skip. |
-| voter | value_wants_to_watch_something_vote | {p1} is stuck on what to watch. Help them pick. | {p1} is stuck on what to watch. Help them pick. |
+| voter | value_wants_to_watch_something_vote | {p1} wants your vote | {p1} wants your vote |
 | voter | a_friend | A friend | A friend |
-| voter | value_s_group_movie_night | {p1} asked friends what to watch | {p1} asked friends what to watch |
+| voter | value_s_group_movie_night | {p1}'s poll | {p1}'s poll |
 | voter | checking_time | Checking time… | Checking time… |
 | voter | voting_closed | Voting closed | Voting closed |
 | voter | separator_4 | . | . |
@@ -550,7 +555,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | profile | open | Open | Open |
 | profile | movie_nights | polls | polls |
 | profile | movie_night | poll | poll |
-| profile | earlier_movie_nights | Unnamed polls | Unnamed polls |
+| profile | earlier_movie_nights | Other polls | Other polls |
 | profile | loading_your_polls | Loading your polls | Loading your polls |
 | profile | try_again | Try again | Try again |
 | profile | a_little_intermission | A little intermission. | A little intermission. |
@@ -658,13 +663,13 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | results | availability_is_illustrative | Availability is illustrative. | Availability is illustrative. |
 | results | watch_on | Watch on  | Watch on  |
 | results | tonight_2 | Tonight: | Tonight: |
-| results | the_group_has_spoken | Your friends have picked | Your friends have picked |
+| results | the_group_has_spoken | The votes are in | The votes are in |
 | results | and_tonight_goes_to | And tonight goes to… | And tonight goes to… |
 | results | close_winner_reveal | Close winner reveal | Close winner reveal |
 | results | tonight_value | Tonight: {p1} | Tonight: {p1} |
 | results | cards_ready_below_tap_share_result_again_to_open_your_share_sheet | Cards ready below. Tap Share result again to open your share sheet. | Cards ready below. Tap Share result again to open your share sheet. |
 | results | cards_ready_download_a_size_or_share_the_result_link_on_whatsapp | Cards ready. Download a size, or share the result link on WhatsApp. | Cards ready. Download a size, or share the result link on WhatsApp. |
-| results | value_the_group_has_decided | {p1} — friends have picked. | {p1} — friends have picked. |
+| results | value_the_group_has_decided | {p1} — the votes are in. | {p1} — the votes are in. |
 | results | could_not_render_the_cards_please_try_again | Could not render the cards. Please try again. | Could not render the cards. Please try again. |
 | results | value_of_value_said_yesvalue | {p1} of {p2} said yes{p3} | {p1} of {p2} said yes{p3} |
 | results | value_said_not_tonight |  · {p1} said not tonight |  · {p1} said not tonight |
