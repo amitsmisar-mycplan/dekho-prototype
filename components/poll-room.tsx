@@ -8,26 +8,28 @@ import { resultsCopy } from '@/.generated/copy/results';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { Clapperboard, ThumbsUp, ThumbsDown, Flame, ArrowUpRight, Copy } from 'lucide-react';
+import { Clapperboard, ThumbsUp, ThumbsDown, Flame, ArrowUpRight } from 'lucide-react';
 import { pollStore, pollPath, type PollSnapshot, type Poll } from '@/lib/polls';
 import { voterIdentity, saveVoterName } from '@/lib/polls/identity';
 import { countdown, scorePoll, voterCount, type Rating } from '@/lib/polls/results';
 import { track } from '@/lib/analytics';
 import { cloudPollsEnabled, usableCreatorName } from '@/lib/polls/config';
 import { useBrand } from '@/lib/use-brand';
+import { PollShareControls } from './poll-share-controls';
 const GroupVerdict = dynamic(() => import('./watch-checkin'), { ssr: false });
 const WinnerReveal = dynamic(() => import('./winner-reveal'), { ssr: false });
 export interface PollOption { id: string; title: string; language: string; runtime: string; rating: number; provider: { name: string; color: string; url: string; type: string } | null; poster: ReactNode }
 export function PollRoom({ id, snapshot, options, result = false, demo = false }: { id: string; snapshot: PollSnapshot | null; options: PollOption[]; result?: boolean; demo?: boolean }) {
   const tone = useTone();
   const brand = useBrand();
+  const [origin, setOrigin] = useState('');
   const [poll, setPoll] = useState<Poll | null>(snapshot ? { ...snapshot, votes: {}, expectedVoters: 0 } : null);
   const [ready, setReady] = useState(false), [notice, setNotice] = useState(''), [now, setNow] = useState(0), [identity, setIdentity] = useState({ id: '', name: '' });
   const [pending, setPending] = useState<{ titleId: string; rating: Rating } | null>(null), [name, setName] = useState(''), [take, setTake] = useState<string | null>(null);
   const [streak, setStreak] = useState(0), [simulating, setSimulating] = useState(false), [dismissed, setDismissed] = useState(false), [busy, setBusy] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), busyRef = useRef(false);
   useEffect(() => {
-    const pendingTimers = timers.current; let active = true; setNow(Date.now());
+    const pendingTimers = timers.current; let active = true; setNow(Date.now()); setOrigin(window.location.origin);
     try { const who = voterIdentity(); setIdentity(who); setName(who.name); } catch { setNotice(formatCopy(voterCopy['allow_browser_storage_to_vote_in_this_prototype'])); }
     const refresh = async () => {
       try { const value = await pollStore.getPoll(id) ?? (snapshot ? await pollStore.importPoll(snapshot, options.map((o) => o.id)) : null); if (active) { setPoll(value); setStreak(await pollStore.getStreak(id)); } }
@@ -74,7 +76,7 @@ export function PollRoom({ id, snapshot, options, result = false, demo = false }
       {scores.map((s, i) => { const title = picks.find((p) => p.id === s.id); return <div className="race-row" key={s.id}><div><span>{title?.title}</span><strong>{s.up} {formatCopy(voterCopy['up'])}{s.down} {formatCopy(voterCopy['down'])}</strong></div><div className="race-track"><div className={`race-fill race-${i}`} style={{ width: `${count ? s.up / count * 100 : 0}%` }}/></div><small>{formatCopy(voterCopy['net'])}{s.score > 0 ? '+' : ''}{s.score}</small></div>; })}
       <div className="voter-avatars" aria-label={formatCopy(voterCopy['who_voted'])}>{Object.entries(poll.ballots ?? {}).map(([key, b], i) => <span key={key} className={`voter-avatar avatar-${i % 4}`} title={b.name} aria-label={b.name}>{b.name.slice(0, 2).toUpperCase()}</span>)}</div><p className="vote-fineprint">{formatCopy(voterCopy['most_up_minus_down_wins_ties_go_to_the_higher_tmdb_rating'])}</p>
     </section>}
-    {result && !closed && <div className="result-controls"><a className="button button-primary" href={voteLink}>{formatCopy(voterCopy['open_voter_view'])}</a><button className="button button-secondary" onClick={() => { void navigator.clipboard.writeText(`${location.origin}${voteLink}`).then(() => setNotice(formatCopy(voterCopy['voting_link_copied']))).catch(() => setNotice(formatCopy(voterCopy['open_voter_view_and_copy_the_address']))); }}><Copy size={17}/>{formatCopy(voterCopy['copy_voting_link'])}</button>{creator && <button className="button button-primary call-it" disabled={!count} onClick={() => void callIt()}>{formatCopy(voterCopy['call_it'])}</button>}</div>}
+    {result && !closed && <div className="result-controls">{origin && <PollShareControls key={poll.id} poll={poll} origin={origin}/>}<a className="button button-secondary" href={voteLink}>{formatCopy(voterCopy['open_voter_view'])}</a>{creator && <button className="button button-primary call-it" disabled={!count} onClick={() => void callIt()}>{formatCopy(voterCopy['call_it'])}</button>}</div>}
     {!result && !closed && <><div className="vote-options">{picks.map((pick) => { const selected = own?.ratings[pick.id]; return <article className="vote-option" key={pick.id}>
       <div className="vote-poster">{pick.poster}</div><div className="vote-option-copy"><h2>{pick.title}</h2><p>{pick.language} {formatCopy(voterCopy['separator'])}{pick.runtime}</p><span className="vote-provider">{pick.provider ? formatCopy(voterCopy['on_value'], { p1: pick.provider.name }) : formatCopy(voterCopy['provider_unlisted'])}</span><strong className="vote-rating">{pick.rating.toFixed(1)} <small>{formatCopy(voterCopy['tmdb'])}</small></strong></div>
       <div className="vote-thumb-buttons"><button aria-label={formatCopy(voterCopy['thumbs_up_value'], { p1: pick.title })} aria-pressed={selected?.score === 1} disabled={!ready || busy} onClick={() => void submit(pick.id, { score: 1 })}><ThumbsUp size={20}/></button><button aria-label={formatCopy(voterCopy['thumbs_down_value'], { p1: pick.title })} aria-pressed={selected?.score === -1} disabled={!ready || busy} onClick={() => void submit(pick.id, { score: -1 })}><ThumbsDown size={20}/></button></div>

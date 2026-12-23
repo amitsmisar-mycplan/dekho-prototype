@@ -1363,6 +1363,34 @@ export const welcomeCopy = {
   }
 } as const;
 export const pollCreateCopy = {
+  "create_poll": {
+    "indianEnglish": "Create poll",
+    "hinglish": "Create poll"
+  },
+  "poll_ready": {
+    "indianEnglish": "Poll ready",
+    "hinglish": "Poll ready"
+  },
+  "see_live_results": {
+    "indianEnglish": "See live results",
+    "hinglish": "See live results"
+  },
+  "copied": {
+    "indianEnglish": "Copied",
+    "hinglish": "Copied"
+  },
+  "press_and_hold_to_copy": {
+    "indianEnglish": "Press and hold to copy",
+    "hinglish": "Press and hold to copy"
+  },
+  "voting_link": {
+    "indianEnglish": "Voting link",
+    "hinglish": "Voting link"
+  },
+  "vote_for_tonight_s_picture_value": {
+    "indianEnglish": "Vote for tonight’s picture 🎬 {p2}",
+    "hinglish": "Vote for tonight’s picture 🎬 {p2}"
+  },
   "creating_poll": {
     "indianEnglish": "Creating poll",
     "hinglish": "Creating poll"
