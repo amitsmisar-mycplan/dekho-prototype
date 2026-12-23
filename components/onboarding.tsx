@@ -1,5 +1,6 @@
 'use client';
 import { toneForLanguages, formatCopy } from '@/lib/copy';
+import { commonCopy } from '@/.generated/copy/common';
 import { welcomeCopy } from '@/.generated/copy/welcome';
 
 import { uiSpring } from '@/lib/motion';
@@ -52,6 +53,7 @@ export function Onboarding({ providers, languages, edit }: { providers: Provider
       <motion.div className="celebration-star" initial={{ scale: reduced ? 1 : .6 }} animate={{ scale: 1 }}><Sparkles size={42}/></motion.div>
       <p className="eyebrow">{formatCopy(welcomeCopy['the_good_part_starts_now'])}</p><h1>{formatCopy(welcomeCopy['ready_title'], {}, tone)}</h1><p>{formatCopy(welcomeCopy['your_people_your_picks_your_night'])}</p>
     </motion.div> : <>
+      {!editing && step === 0 && <p className="core-line">{formatCopy(commonCopy.core_line)}</p>}
       <div className="onboarding-meta">{step > 0 ? <button className="icon-button" aria-label={formatCopy(welcomeCopy['previous_step'])} onClick={() => setStep(step - 1)}><ArrowLeft size={20}/></button> : editing ? <button className="text-action" onClick={() => router.replace('/me')}>{formatCopy(welcomeCopy['cancel'])}</button> : <span aria-hidden="true"/>}<strong>{formatCopy(welcomeCopy['0_2'])}{step + 1}<span> {formatCopy(welcomeCopy['0'])}{count}</span></strong></div>
       <div className="welcome-progress" role="progressbar" aria-label={formatCopy(welcomeCopy['setup_progress'])} aria-valuemin={0} aria-valuemax={count} aria-valuenow={step + 1}>{Array.from({ length: count }, (_, i) => <span key={i} className={i <= step ? 'filled' : ''}/>)}</div>
       <AnimatePresence mode="wait" initial={false}><motion.section key={step} className="welcome-card" initial={{ opacity: reduced ? 1 : 0, x: reduced ? 0 : 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: reduced ? 0 : -15 }} transition={reduced ? { duration: 0 } : uiSpring} onAnimationComplete={() => { heading.current?.focus({ preventScroll: true }); heading.current?.closest('.app-scroll')?.scrollTo({ top: 0 }); window.scrollTo({ top: 0 }); }}>

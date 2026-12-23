@@ -61,7 +61,9 @@ try {
   await context.route('https://wa.me/**', (route) => route.fulfill({ body: 'WhatsApp link received' }));
   const page = await context.newPage();
   await page.goto(`${origin}/poll/new`);
-  await page.locator('#poll-group').fill('Friends & family');
+  await page.locator('#poll-group').waitFor();
+  assert.equal(await page.locator('#poll-group').getAttribute('required'), null);
+  assert.equal(await page.locator('#poll-group').inputValue(), '');
   const create = page.getByRole('button', { name: 'Create poll', exact: true });
   await create.waitFor();
   assert.equal(await page.getByText('Send to WhatsApp', { exact: true }).count(), 0);
@@ -75,12 +77,14 @@ try {
   releaseCreate();
   await page.getByRole('heading', { name: 'Poll ready' }).waitFor();
   assert.equal(page.url(), `${origin}/poll/new`);
+  assert.equal(created.groupName, '');
+  assert.equal(created.name, 'What should I watch?');
   const votingLink = `${origin}/p/${created.id}`;
   const whatsapp = page.getByRole('link', { name: 'Send to WhatsApp' });
   const copy = page.getByRole('button', { name: 'Copy link' });
   const fullLink = page.locator('.poll-voting-link');
   assert.equal(await fullLink.textContent(), votingLink);
-  assert.equal(new URL(await whatsapp.getAttribute('href')).searchParams.get('text'), `Friends & family, vote for tonight’s picture 🎬 ${votingLink}`);
+  assert.equal(new URL(await whatsapp.getAttribute('href')).searchParams.get('text'), `Stuck on what to watch. Pick one for me? 🎬 ${votingLink}`);
   assert.equal(await page.getByRole('link', { name: 'See live results' }).getAttribute('href'), `/p/${created.id}/result`);
   for (const target of [whatsapp, copy, page.getByRole('link', { name: 'See live results' })]) assert.ok((await target.boundingBox()).height >= 44);
   const [popup] = await Promise.all([page.waitForEvent('popup'), whatsapp.click()]);
@@ -104,7 +108,7 @@ try {
   await page.waitForURL(`**/p/${created.id}/result`);
   await page.getByRole('link', { name: 'Send to WhatsApp' }).waitFor();
   assert.equal(await page.locator('.poll-voting-link').textContent(), votingLink);
-  assert.equal(new URL(await page.getByRole('link', { name: 'Send to WhatsApp' }).getAttribute('href')).searchParams.get('text'), `Friends & family, vote for tonight’s picture 🎬 ${votingLink}`);
+  assert.equal(new URL(await page.getByRole('link', { name: 'Send to WhatsApp' }).getAttribute('href')).searchParams.get('text'), `Stuck on what to watch. Pick one for me? 🎬 ${votingLink}`);
   await page.evaluate(() => { window.copyMode = 'success'; });
   await page.getByRole('button', { name: 'Copy link' }).click();
   await page.getByRole('status').filter({ hasText: 'Copied' }).waitFor();

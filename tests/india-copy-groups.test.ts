@@ -14,10 +14,17 @@ describe('India copy contract', () => {
  it('keeps Indian English Hindi-free and allows at most one distinct Hinglish entry per screen', () => {
   for (const entries of Object.values(copy)) {
    expect(Object.values(entries).filter(v=>v.hinglish!==v.indianEnglish).length).toBeLessThanOrEqual(1);
-   for(const line of Object.values(entries)){expect(line.indianEnglish).not.toMatch(hindi);expect(line.indianEnglish).not.toMatch(/binge-worthy|date night|\bcouch\b|snacks are sorted|y'all|\bawesome\b|\bTV shows?\b/i);expect(line.hinglish.match(/\{\w+\}/g)??[]).toEqual(line.indianEnglish.match(/\{\w+\}/g)??[]);}
+   for(const line of Object.values(entries)){expect(line.indianEnglish).not.toMatch(hindi);expect(line.indianEnglish).not.toMatch(/binge-worthy|date night|\bcouch\b|snacks are sorted|y'all|\bawesome\b|\bTV shows?\b/i);expect(line.hinglish).not.toMatch(/\byaar\b/i);expect(line.hinglish.match(/\{\w+\}/g)??[]).toEqual(line.indianEnglish.match(/\{\w+\}/g)??[]);}
   }
  });
- it('formats group share text with one emoji and preserves supplied content as text', () => { const line=text('pollCreate','value_vote_for_tonight_s_picture_value',{p1:'College gang',p2:'https://example.test/p/abcd1234'}); expect(line).toContain('College gang, vote');expect(line.match(/\p{Extended_Pictographic}/gu)).toHaveLength(1);expect(text('profile','group_summary',{group:'<Flatmates>',count:4,nights:'movie nights',winner:'Aavesham'})).toBe('<Flatmates> · 4 movie nights · last: Aavesham'); });
+ it('formats the personal share text with one emoji and preserves supplied group names in history', () => { const line=text('pollCreate','whatsapp_message',{link:'https://example.test/p/abcd1234'}); expect(line).toBe('Stuck on what to watch. Pick one for me? 🎬 https://example.test/p/abcd1234');expect(line.match(/\p{Extended_Pictographic}/gu)).toHaveLength(1);expect(text('profile','group_summary',{group:'<Flatmates>',count:4,nights:'polls',winner:'Aavesham'})).toBe('<Flatmates> · 4 polls · last: Aavesham'); });
+ it('keeps the exact core line, default poll title and invite in both tones', () => {
+  for (const tone of ['indianEnglish', 'hinglish'] as const) {
+   expect(text('common','core_line',{},tone)).toBe('Stuck on what to watch? Send your shortlist to friends and let them pick.');
+   expect(text('pollCreate','movie_night',{},tone)).toBe('What should I watch?');
+   expect(text('voter','value_wants_to_watch_something_vote',{p1:'Amit'},tone)).toBe('Amit is stuck on what to watch. Help them pick.');
+  }
+ });
  it('has no literal JSX prose, labels, alt text or placeholders outside the copy catalogue', () => {
   const files:string[]=[];const walk=(dir:string)=>{for(const e of readdirSync(dir,{withFileTypes:true})){ if(e.isDirectory()) walk(path.join(dir,e.name)); else if(e.name.endsWith('.tsx')) files.push(path.join(dir,e.name)); }};walk('components');walk('app');
   const violations:string[]=[];for(const file of files){const sf=ts.createSourceFile(file,readFileSync(file,'utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);const visit=(node:ts.Node)=>{if(ts.isJsxText(node)&&node.text.trim())violations.push(file+': '+node.text.trim());if(ts.isJsxAttribute(node)&&['aria-label','alt','placeholder','title','eyebrow'].includes(node.name.getText(sf))&&node.initializer&&ts.isStringLiteral(node.initializer)&&node.initializer.text.trim())violations.push(file+': '+node.initializer.text);ts.forEachChild(node,visit);};visit(sf);}expect(violations).toEqual([]);

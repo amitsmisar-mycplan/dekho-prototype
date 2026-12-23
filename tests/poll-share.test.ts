@@ -17,10 +17,13 @@ describe('poll share links', () => {
     const url = new URL(whatsappHref);
     expect(url.origin + url.pathname).toBe('https://wa.me/');
     expect(votingLink).toBe(link);
-    expect(url.searchParams.get('text')).toBe(`Friends & परिवार, vote for tonight’s picture 🎬 ${link}`);
+    expect(url.searchParams.get('text')).toBe(`Stuck on what to watch. Pick one for me? 🎬 ${link}`);
     expect(whatsappHref).toContain(encodeURIComponent(link));
     expect(whatsappHref).not.toContain(encodeURIComponent(pollPath(poll, true)));
-    expect(pollShareLinks({ ...poll, groupName: undefined }, origin).whatsappHref).not.toContain('undefined');
+    for (const groupName of [undefined, '', '   ', 'College gang']) {
+      const unnamed = pollShareLinks({ ...poll, groupName }, origin);
+      expect(new URL(unnamed.whatsappHref).searchParams.get('text')).toBe(`Stuck on what to watch. Pick one for me? 🎬 ${unnamed.votingLink}`);
+    }
   });
 
   it('renders a real WhatsApp anchor and the entire voting URL before the tap', () => {
