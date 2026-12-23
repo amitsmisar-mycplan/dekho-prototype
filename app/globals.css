@@ -1511,3 +1511,13 @@ a.text-action,a.wordmark { display:inline-flex; align-items:center; }
 .availability-report-form input:not([type=radio]), .availability-report-form select, .availability-report-form textarea { width:100%; min-height:44px; padding:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); }
 .report-reason { display:flex; align-items:center; gap:12px; min-height:48px; cursor:pointer; }
 .report-reason input { width:20px; height:20px; accent-color:var(--teal); }
+
+/* Poll sharing: full, selectable voting URL on both creator and results screens. */
+.poll-ready { display:grid; gap:12px; padding:18px; border:1px solid #ffffff20; border-radius:20px; background:var(--surface); }
+.poll-ready h2 { font-family:var(--font-display); font-size:24px; }
+.poll-share-controls { display:grid; gap:10px; min-width:0; }
+.poll-share-controls .button,.poll-ready>.button { width:100%; min-height:48px; }
+.poll-share-link { min-width:0; }
+.poll-share-link .field-label { margin:4px 0 6px; }
+.poll-voting-link { padding:12px; min-height:44px; border:1px solid #ffffff25; border-radius:12px; color:var(--text); font-size:13px; line-height:1.5; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text; }
+.poll-share-status { color:var(--teal); font-size:13px; min-height:20px; }
