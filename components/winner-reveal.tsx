@@ -17,7 +17,6 @@ export default function WinnerReveal({ poll, options, winner, scores, streak, on
   const files = useRef<File[]>([]), urls = useRef<string[]>([]), closeButton = useRef<HTMLButtonElement>(null), overlay = useRef<HTMLDialogElement>(null);
   const card = sharedCard ?? resultCard(poll), payload = encodeResult(card), winnerScore = scores.find((s) => s.id === winner.id)!;
   useEffect(() => {
-    track('result_view', { pollId: poll.id, screen: 'winner' });
     const createdUrls = urls.current; let active = true; let stopConfetti: (() => void) | undefined;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     overlay.current?.showModal(); closeButton.current?.focus();

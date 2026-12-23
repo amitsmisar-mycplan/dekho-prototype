@@ -536,6 +536,7 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | artwork | cinema | CINEMA | CINEMA |
 | artwork | value_generated_valuevalue | {p1} · generated {p2}{p3} | {p1} · generated {p2}{p3} |
 | artwork | on_your_value_2 |  · On your {p1} |  · On your {p1} |
+| profile | basic_usage_recorded | Basic app usage is recorded. | Basic app usage is recorded. |
 | profile | clear_local_data | Clear local data | Clear local data |
 | profile | keep_my_movie_nights | Keep my polls | Keep my polls |
 | profile | this_clears_your_local_data_and_device_identity_shared_polls_stay | This clears your local data and device identity. Shared polls stay online, but this device will lose their creator controls and its existing votes. This can’t be undone. | This clears your local data and device identity. Shared polls stay online, but this device will lose their creator controls and its existing votes. This can’t be undone. |

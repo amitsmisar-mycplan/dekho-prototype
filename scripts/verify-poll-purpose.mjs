@@ -36,6 +36,8 @@ try {
     console.info = (...args) => { if (args[1] === 'poll_create') window.pollCreateEvents.push(args[2]); info(...args); };
   });
   const page = await context.newPage();
+  const telemetryRequests = [];
+  context.on('request', request => { if (request.url().includes('/rpc/record_analytics_event')) telemetryRequests.push(request.url()); });
   const shot = (target, file, fullPage = false) => target.screenshot({ path: path.join(screenshots, file), animations: 'disabled', fullPage });
   // A long-form capture keeps the fixed bottom navigation from covering the note.
   async function formShot(file) {
@@ -43,9 +45,10 @@ try {
     await shot(page, file, true);
     await page.setViewportSize(viewport.viewport);
   }
-  await page.goto(origin);
+  await page.goto(origin + '/?tester=ROUND-1');
   await page.getByRole('heading', { name: 'What are you watching today?', exact: true }).waitFor();
   assert.equal(await page.getByText('What are you in the mood for?', { exact: true }).count(), 1);
+  await page.waitForFunction(() => localStorage.getItem('dekho-analytics-tester-v1') === 'round-1');
   await shot(page, 'home.png');
 
   const name = page.locator('#poll-name'), note = page.locator('#poll-note');
@@ -103,13 +106,15 @@ try {
   const soloPoll = await createAndCheck('solo', soloName, '', soloName + '.');
 
   const voterContext = await browser.newContext(viewport);
+  voterContext.on('request', request => { if (request.url().includes('/rpc/record_analytics_event')) telemetryRequests.push(request.url()); });
   const voter = await voterContext.newPage();
-  await voter.goto(soloPoll.votingLink);
+  await voter.goto(soloPoll.votingLink + '&tester=VOTER-2');
   await voter.getByRole('heading', { name: soloName }).waitFor();
   assert.equal(await voter.getByText('Amit wants your vote', { exact: true }).count(), 1);
   assert.equal(await voter.getByText(soloPlaceholder, { exact: true }).count(), 0);
   assert.equal(await voter.getByText(togetherPlaceholder, { exact: true }).count(), 0);
   assert.equal(await voter.locator('.vote-page > .muted').count(), 0);
+  await voter.waitForFunction(() => localStorage.getItem('dekho-analytics-tester-v1') === 'voter-2');
   await shot(voter, 'voter.png', true);
 
   // Select together by pointer, check a typed note survives both switches.
@@ -125,7 +130,7 @@ try {
   await checkTogether();
   assert.equal(await note.inputValue(), 'A comedy would be great.');
   const togetherPoll = await createAndCheck('together', togetherName, 'A comedy would be great.', togetherName);
-  await voter.goto(togetherPoll.votingLink);
+  await voter.goto(togetherPoll.votingLink + '&tester=IGNORED');
   await voter.getByRole('heading', { name: togetherName }).waitFor();
   assert.equal(await voter.getByText('Amit wants your vote', { exact: true }).count(), 1);
   assert.equal(await voter.getByText('A comedy would be great.', { exact: true }).count(), 1);
@@ -155,9 +160,13 @@ try {
   await shot(page, 'results.png', true);
 
   // History keeps the unnamed polls under the new neutral label.
-  await page.goto(origin + '/me');
+  await page.goto(origin + '/me?tester=IGNORED');
+  await page.getByText('Basic app usage is recorded.', { exact: true }).waitFor();
+  assert.equal(await page.evaluate(() => localStorage.getItem('dekho-analytics-tester-v1')), 'round-1');
+  assert.equal(await voter.evaluate(() => localStorage.getItem('dekho-analytics-tester-v1')), 'voter-2');
+  assert.deepEqual(telemetryRequests, [], 'No analytics requests from localhost or demo votes');
   await page.getByRole('heading', { name: /^Other polls ·/ }).waitFor();
-  console.log('PASS: native keyboard and pointer radios, both default names/placeholders, edited name, persistent typed note, blank note, saved-name WhatsApp for both purposes, analytics, voter/result/winner and history copy.');
+  console.log('PASS: native keyboard and pointer radios, both default names/placeholders, edited name, persistent typed note, blank note, saved-name WhatsApp for both purposes, analytics, direct-entry tester tags, first tag wins, no local/demo telemetry, voter/result/winner and history copy.');
 } finally {
   await browser?.close();
   app.kill('SIGTERM');

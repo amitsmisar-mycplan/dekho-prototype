@@ -1945,6 +1945,10 @@ export const artworkCopy = {
   }
 } as const;
 export const profileCopy = {
+  "basic_usage_recorded": {
+    "indianEnglish": "Basic app usage is recorded.",
+    "hinglish": "Basic app usage is recorded."
+  },
   "clear_local_data": {
     "indianEnglish": "Clear local data",
     "hinglish": "Clear local data"
