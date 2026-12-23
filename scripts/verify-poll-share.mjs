@@ -78,13 +78,13 @@ try {
   await page.getByRole('heading', { name: 'Poll ready' }).waitFor();
   assert.equal(page.url(), `${origin}/poll/new`);
   assert.equal(created.groupName, '');
-  assert.equal(created.name, 'What should I watch?');
+  assert.equal(created.name, 'Help me pick what to watch');
   const votingLink = `${origin}/p/${created.id}`;
   const whatsapp = page.getByRole('link', { name: 'Send to WhatsApp' });
   const copy = page.getByRole('button', { name: 'Copy link' });
   const fullLink = page.locator('.poll-voting-link');
   assert.equal(await fullLink.textContent(), votingLink);
-  assert.equal(new URL(await whatsapp.getAttribute('href')).searchParams.get('text'), `Stuck on what to watch. Pick one for me? 🎬 ${votingLink}`);
+  assert.equal(new URL(await whatsapp.getAttribute('href')).searchParams.get('text'), `Help me pick what to watch. Vote here 🎬 ${votingLink}`);
   assert.equal(await page.getByRole('link', { name: 'See live results' }).getAttribute('href'), `/p/${created.id}/result`);
   for (const target of [whatsapp, copy, page.getByRole('link', { name: 'See live results' })]) assert.ok((await target.boundingBox()).height >= 44);
   const [popup] = await Promise.all([page.waitForEvent('popup'), whatsapp.click()]);
@@ -108,7 +108,7 @@ try {
   await page.waitForURL(`**/p/${created.id}/result`);
   await page.getByRole('link', { name: 'Send to WhatsApp' }).waitFor();
   assert.equal(await page.locator('.poll-voting-link').textContent(), votingLink);
-  assert.equal(new URL(await page.getByRole('link', { name: 'Send to WhatsApp' }).getAttribute('href')).searchParams.get('text'), `Stuck on what to watch. Pick one for me? 🎬 ${votingLink}`);
+  assert.equal(new URL(await page.getByRole('link', { name: 'Send to WhatsApp' }).getAttribute('href')).searchParams.get('text'), `Help me pick what to watch. Vote here 🎬 ${votingLink}`);
   await page.evaluate(() => { window.copyMode = 'success'; });
   await page.getByRole('button', { name: 'Copy link' }).click();
   await page.getByRole('status').filter({ hasText: 'Copied' }).waitFor();

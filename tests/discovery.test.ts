@@ -37,9 +37,9 @@ describe('home discovery', () => {
     expect(offerLabel(oppenheimer, providers, prefs).text).toBe('JioHotstar');
     expect(offerLabel((await dataSource.getTitle('jersey'))!, providers, { ...prefs, freeOnly: true }).text).toBe('Free on JioHotstar');
   });
-  it('uses the device day/time and first name for greetings', () => {
-    expect(greeting('Amit Misar', new Date(2026, 10, 13, 21), 'hinglish')).toBe('Friday night, Amit. Kya dekhoon?');
-    expect(greeting('', new Date(2026, 10, 13, 9))).toBe('Friday morning. What should I watch?');
+  it('uses the exact purpose-neutral greeting in both tones', () => {
+    expect(greeting('hinglish')).toBe('Aaj kya dekhna hai?');
+    expect(greeting()).toBe('What are you watching today?');
   });
   it('leaves the open-poll stub empty without fabricated voters or deadlines', async () => { expect(await getOpenPoll()).toBeNull(); });
 });

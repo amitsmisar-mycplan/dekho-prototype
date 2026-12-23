@@ -1157,9 +1157,9 @@ export const homeCopy = {
     "indianEnglish": "Director",
     "hinglish": "Director"
   },
-  "value_valuevalue_kya_plan_hai": {
-    "indianEnglish": "{p1} {p2}{p3}. What should I watch?",
-    "hinglish": "{p1} {p2}{p3}. Kya dekhoon?"
+  "watching_today": {
+    "indianEnglish": "What are you watching today?",
+    "hinglish": "Aaj kya dekhna hai?"
   },
   "late_night": {
     "indianEnglish": "late night",
@@ -1363,9 +1363,29 @@ export const welcomeCopy = {
   }
 } as const;
 export const pollCreateCopy = {
+  "purpose_question": {
+    "indianEnglish": "What's this poll for?",
+    "hinglish": "What's this poll for?"
+  },
+  "purpose_solo": {
+    "indianEnglish": "Help me pick",
+    "hinglish": "Help me pick"
+  },
+  "purpose_together": {
+    "indianEnglish": "We're watching together",
+    "hinglish": "We're watching together"
+  },
+  "together_poll_name": {
+    "indianEnglish": "What should we watch together?",
+    "hinglish": "What should we watch together?"
+  },
+  "together_note_placeholder": {
+    "indianEnglish": "e.g. Snacks are sorted, just need a film",
+    "hinglish": "e.g. Snacks are sorted, just need a film"
+  },
   "whatsapp_message": {
-    "indianEnglish": "Stuck on what to watch. Pick one for me? 🎬 {link}",
-    "hinglish": "Stuck on what to watch. Pick one for me? 🎬 {link}"
+    "indianEnglish": "{name} Vote here 🎬 {link}",
+    "hinglish": "{name} Vote here 🎬 {link}"
   },
   "create_poll": {
     "indianEnglish": "Create poll",
@@ -1428,8 +1448,8 @@ export const pollCreateCopy = {
     "hinglish": "Closes {p1}"
   },
   "movie_night": {
-    "indianEnglish": "What should I watch?",
-    "hinglish": "What should I watch?"
+    "indianEnglish": "Help me pick what to watch",
+    "hinglish": "Help me pick what to watch"
   },
   "your_friends_will_see": {
     "indianEnglish": "YOUR FRIENDS WILL SEE",
@@ -1439,9 +1459,9 @@ export const pollCreateCopy = {
     "indianEnglish": "Live voter preview",
     "hinglish": "Live voter preview"
   },
-  "snacks_are_sorted_you_choose_the_film": {
-    "indianEnglish": "Help me pick something to watch.",
-    "hinglish": "Help me pick something to watch."
+  "solo_note_placeholder": {
+    "indianEnglish": "e.g. Something light, I've had a long day",
+    "hinglish": "e.g. Something light, I've had a long day"
   },
   "optional": {
     "indianEnglish": "(optional)",
@@ -1508,8 +1528,8 @@ export const pollCreateCopy = {
     "hinglish": "Start with two good options."
   },
   "your_picks_their_vote_sorted": {
-    "indianEnglish": "Your shortlist. Friends help you choose.",
-    "hinglish": "Your shortlist. Friends help you choose. Bas, sorted."
+    "indianEnglish": "Your shortlist. Your friends’ votes.",
+    "hinglish": "Your shortlist. Friends vote. Bas, sorted."
   },
   "ask_the_group": {
     "indianEnglish": "Ask friends",
@@ -1730,8 +1750,8 @@ export const voterCopy = {
     "hinglish": "The race is on"
   },
   "the_group_has_spoken": {
-    "indianEnglish": "Your friends have picked",
-    "hinglish": "Your friends have picked"
+    "indianEnglish": "The votes are in",
+    "hinglish": "The votes are in"
   },
   "live_tally": {
     "indianEnglish": "Live tally",
@@ -1742,16 +1762,16 @@ export const voterCopy = {
     "hinglish": "Thumbs up to recommend. Down to skip."
   },
   "value_wants_to_watch_something_vote": {
-    "indianEnglish": "{p1} is stuck on what to watch. Help them pick.",
-    "hinglish": "{p1} is stuck on what to watch. Help them pick."
+    "indianEnglish": "{p1} wants your vote",
+    "hinglish": "{p1} wants your vote"
   },
   "a_friend": {
     "indianEnglish": "A friend",
     "hinglish": "A friend"
   },
   "value_s_group_movie_night": {
-    "indianEnglish": "{p1} asked friends what to watch",
-    "hinglish": "{p1} asked friends what to watch"
+    "indianEnglish": "{p1}'s poll",
+    "hinglish": "{p1}'s poll"
   },
   "checking_time": {
     "indianEnglish": "Checking time…",
@@ -2002,8 +2022,8 @@ export const profileCopy = {
     "hinglish": "poll"
   },
   "earlier_movie_nights": {
-    "indianEnglish": "Unnamed polls",
-    "hinglish": "Unnamed polls"
+    "indianEnglish": "Other polls",
+    "hinglish": "Other polls"
   },
   "loading_your_polls": {
     "indianEnglish": "Loading your polls",
@@ -2438,8 +2458,8 @@ export const resultsCopy = {
     "hinglish": "Tonight:"
   },
   "the_group_has_spoken": {
-    "indianEnglish": "Your friends have picked",
-    "hinglish": "Your friends have picked"
+    "indianEnglish": "The votes are in",
+    "hinglish": "The votes are in"
   },
   "and_tonight_goes_to": {
     "indianEnglish": "And tonight goes to…",
@@ -2462,8 +2482,8 @@ export const resultsCopy = {
     "hinglish": "Cards ready. Download a size, or share the result link on WhatsApp."
   },
   "value_the_group_has_decided": {
-    "indianEnglish": "{p1} — friends have picked.",
-    "hinglish": "{p1} — friends have picked."
+    "indianEnglish": "{p1} — the votes are in.",
+    "hinglish": "{p1} — the votes are in."
   },
   "could_not_render_the_cards_please_try_again": {
     "indianEnglish": "Could not render the cards. Please try again.",

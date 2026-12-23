@@ -36,7 +36,7 @@ describe('local poll creation and portable previews', () => {
   });
   it('creates an unnamed poll, defaults its title and preserves the absent group in the link', async () => {
     const poll = await pollStore.createPoll({ ...input(), name: undefined, groupName: undefined });
-    expect(poll.name).toBe('What should I watch?');
+    expect(poll.name).toBe('Help me pick what to watch');
     expect(poll.groupName).toBeUndefined();
     expect(await pollStore.getPoll(poll.id)).toEqual(poll);
     expect(decodePoll(encodePoll(poll), poll.id)?.groupName).toBeUndefined();
@@ -65,7 +65,7 @@ describe('local poll creation and portable previews', () => {
   });
   it('uses the fixed default poll name and explicit future cutoff choices', () => {
     const now = new Date(2026, 10, 13, 20, 0);
-    expect(defaultPollName()).toBe('What should I watch?');
+    expect(defaultPollName()).toBe('Help me pick what to watch');
     expect(deadlineFor('30', now).getTime() - now.getTime()).toBe(1800000);
     expect(deadlineFor('60', now).getTime() - now.getTime()).toBe(3600000);
     expect(deadlineFor('tonight', now).getHours()).toBe(21);

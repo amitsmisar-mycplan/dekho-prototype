@@ -2,6 +2,7 @@
 import { formatCopy } from '@/lib/copy';
 import { pollCreateCopy } from '@/.generated/copy/pollCreate';
 import { cloudPollsEnabled } from './config';
+export { defaultPollName } from './purpose';
 export interface PollSnapshot { id: string; name: string; note: string; titleIds: string[]; deadline: string; groupName?: string; createdAt?: string; creator?: { id: string; name: string } }
 export function parseSnapshot(value: unknown): PollSnapshot | null {
   if (!value || typeof value !== 'object') return null;
@@ -24,10 +25,11 @@ export function pollPath(poll: PollSnapshot, result = false) { return cloudPolls
 /** Both sharing surfaces use the voting path, including the portable demo snapshot. */
 export function pollShareLinks(poll: PollSnapshot, origin: string) {
   const votingLink = `${origin}${pollPath(poll)}`;
-  const message = formatCopy(pollCreateCopy.whatsapp_message, { link: votingLink });
+  const name = poll.name.trim();
+  const punctuated = /[.?!…।！？。]["'”’)\]]*$/u.test(name) ? name : `${name}.`;
+  const message = formatCopy(pollCreateCopy.whatsapp_message, { name: punctuated, link: votingLink });
   return { votingLink, whatsappHref: `https://wa.me/?text=${encodeURIComponent(message)}` };
 }
-export function defaultPollName() { return formatCopy(pollCreateCopy['movie_night']); }
 export function deadlineFor(choice: string, now = new Date(), custom = '') {
   if (choice === 'custom') return new Date(custom);
   if (choice === 'tonight') { const date = new Date(now); date.setHours(21, 0, 0, 0); return date; }
