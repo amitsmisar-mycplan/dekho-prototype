@@ -44,6 +44,9 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 | watchShare | seen | Seen it | Seen it |
 | watchShare | not_for_me | Not for me | Not for me |
 | watchShare | reply_done | Reply sent. Thanks! | Reply sent. Thanks! |
+| watchShare | tell_name_whatsapp | Tell {name} on WhatsApp | Tell {name} on WhatsApp |
+| watchShare | tell_them_whatsapp | Tell them on WhatsApp | Tell them on WhatsApp |
+| watchShare | metadata_verdict_title | {rating}: {title} | {rating}: {title} |
 | watchShare | replies | Friends’ replies | Friends’ replies |
 | watchShare | no_replies | No replies yet. Share your link and check back here. | No replies yet. Share your link and check back here. |
 | watchShare | anonymous_replies | Replies are anonymous. One reply per device. | Replies are anonymous. One reply per device. |

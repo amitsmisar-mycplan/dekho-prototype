@@ -1592,6 +1592,8 @@ a.text-action,a.wordmark { display:inline-flex; align-items:center; }
 .watch-reply-panel { border:1px solid var(--border); border-radius:18px; padding:16px; background:var(--surface); margin:20px 0; }
 .watch-reply-options { display:grid; gap:8px; }.watch-reply-options .button { min-height:48px; justify-content:space-between; }.watch-reply-options .button[aria-pressed=true] { border-color:var(--teal); color:var(--teal); opacity:1; }
 .watch-reply-sent { display:flex; align-items:center; gap:7px; color:var(--teal); font-size:13px; margin-top:12px; }
+.watch-reply-whatsapp { margin-top:12px; white-space:normal; text-align:center; }
+.watch-reply-whatsapp svg { flex:none; }
 .watch-reply-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }.watch-reply-heading h2 { margin:0; }.watch-reply-heading .text-action { font-size:12px; min-height:44px; color:var(--teal); }
 .watch-counts { display:grid; gap:9px; list-style:none; padding:0; margin:12px 0; }.watch-counts li { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--border); padding:8px 0; font-size:14px; }.watch-counts strong { color:var(--teal); font-variant-numeric:tabular-nums; }
 .watch-another { margin-top:12px; white-space:normal; text-align:left; justify-content:space-between; }
