@@ -33,9 +33,22 @@ export function watchShareMessage(input: ShareInput, link: string) {
   const first = input.rating === 'skip' ? `${subject} would skip ${title}` : `${subject} ${input.rating === 'loved' ? 'loved' : 'liked'} ${title}`;
   return [sentence(first), input.take.trim() ? sentence(input.take.trim()) : '', link].filter(Boolean).join(' ');
 }
-export function shareLinks(input: ShareInput, id: string, origin: string) {
+function publicShareLink(id: string, origin: string) {
   if (!validShareId(id)) throw new Error('Invalid share link');
-  const link = new URL(`/share/${id}`, origin).href;
-  return { link, whatsappHref: `https://wa.me/?text=${encodeURIComponent(watchShareMessage(input, link))}` };
+  return new URL(`/share/${id}`, origin).href;
+}
+const whatsappLink = (message: string) => `https://wa.me/?text=${encodeURIComponent(message)}`;
+export function shareLinks(input: ShareInput, id: string, origin: string) {
+  const link = publicShareLink(id, origin);
+  return { link, whatsappHref: whatsappLink(watchShareMessage(input, link)) };
+}
+export function replyWhatsAppHref(reply: WatchReply, title: string, id: string, origin: string) {
+  const link = publicShareLink(id, origin);
+  const messages: Record<WatchReply, string> = {
+    will_watch: `Adding ${title} to my list 🍿 ${link}`,
+    seen: `I've seen ${title} too! ${link}`,
+    not_for_me: `${title} isn't really my thing, but thanks! ${link}`,
+  };
+  return whatsappLink(messages[reply]);
 }
 export const ratingFromScore = (score: number): WatchRating => score === 2 ? 'loved' : score === 1 ? 'liked' : 'skip';

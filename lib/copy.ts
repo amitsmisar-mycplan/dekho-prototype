@@ -3511,6 +3511,18 @@ export const watchShareCopy = {
     "indianEnglish": "Reply sent. Thanks!",
     "hinglish": "Reply sent. Thanks!"
   },
+  "tell_name_whatsapp": {
+    "indianEnglish": "Tell {name} on WhatsApp",
+    "hinglish": "Tell {name} on WhatsApp"
+  },
+  "tell_them_whatsapp": {
+    "indianEnglish": "Tell them on WhatsApp",
+    "hinglish": "Tell them on WhatsApp"
+  },
+  "metadata_verdict_title": {
+    "indianEnglish": "{rating}: {title}",
+    "hinglish": "{rating}: {title}"
+  },
   "replies": {
     "indianEnglish": "Friends’ replies",
     "hinglish": "Friends’ replies"

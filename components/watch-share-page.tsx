@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Check, Film, Heart, ThumbsDown, ThumbsUp, RefreshCw } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Film, Heart, ThumbsDown, ThumbsUp, RefreshCw, MessageCircle } from 'lucide-react';
 import { dataSource, type Title, type ProviderOffer } from '@/lib/data';
 import { CatalogArtwork } from '@/components/poster/CatalogArtwork';
 import { watchShareCopy } from '@/.generated/copy/watchShare';
@@ -10,7 +10,7 @@ import { useBrand } from '@/lib/use-brand';
 import { useTone } from '@/lib/use-copy';
 import { track } from '@/lib/analytics';
 import { watchShareStore, WatchShareError } from '@/lib/watch-shares/store';
-import { watchReplies, type WatchReply, type WatchShare } from '@/lib/watch-shares/model';
+import { replyWhatsAppHref, watchReplies, type WatchReply, type WatchShare } from '@/lib/watch-shares/model';
 import { WatchShareControls } from './watch-share-controls';
 
 type Loaded = { share: WatchShare; title: Title | null; offers: ProviderOffer[] };
@@ -106,7 +106,9 @@ export function WatchSharePage({ id }: { id: string }) {
           </section>
         </> : <section className="watch-reply-panel">
           <h2>{copy('reply_heading')}</h2><div className="watch-reply-options">{watchReplies.map(value => <button className="button button-secondary" key={value} aria-pressed={share.myReply === value} disabled={busy || Boolean(share.myReply)} onClick={() => void reply(value)}>{copy(value)}{share.myReply === value && <Check size={18}/>}</button>)}</div>
-          {share.myReply && <p className="watch-reply-sent" role="status"><Check size={17}/>{copy('reply_done')}</p>}{pageError && <p className="field-error" role="alert">{pageError}</p>}
+          {share.myReply && <><p className="watch-reply-sent" role="status"><Check size={17}/>{copy('reply_done')}</p>
+            {origin && <a className="button button-primary watch-full watch-reply-whatsapp" href={replyWhatsAppHref(share.myReply, displayTitle, share.id, origin)} target="_blank" rel="noopener noreferrer" onClick={() => track('share_send', { titleId: title?.id ?? null, method: 'whatsapp' })}><MessageCircle size={18} aria-hidden="true"/>{copy(share.name ? 'tell_name_whatsapp' : 'tell_them_whatsapp', { name: share.name })}</a>}
+          </>}{pageError && <p className="field-error" role="alert">{pageError}</p>}
           <p className="watch-fineprint">{copy('anonymous_replies')}</p>
         </section>}
       </>;

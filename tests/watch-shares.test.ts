@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { parseWatchShare, ratingFromScore, shareLinks, validShareId, validShareInput, watchShareMessage, type ShareInput, type WatchShare } from '@/lib/watch-shares/model';
+import { parseWatchShare, ratingFromScore, replyWhatsAppHref, shareLinks, validShareId, validShareInput, watchShareMessage, type ShareInput, type WatchShare } from '@/lib/watch-shares/model';
 import { createWatchShareStore } from '@/lib/watch-shares/store';
 
 const id = 'c5862af0-548a-4e68-93e5-552ef9f264a8';
@@ -24,6 +24,22 @@ describe('watch share data and messages', () => {
     const links = shareLinks({ ...base, titleId: null, title: 'An unknown & lovely title', take: 'Private take', name: 'Private name' }, id, 'https://app.example.com/other?tester=secret');
     expect(links.link).toBe(link);
     expect(new URL(links.whatsappHref).searchParams.get('text')).toBe('Private name loved An unknown & lovely title. Private take. ' + link);
+  });
+  it.each([
+    ['will_watch', 'Adding Panchayat to my list 🍿'],
+    ['seen', "I've seen Panchayat too!"],
+    ['not_for_me', "Panchayat isn't really my thing, but thanks!"],
+  ] as const)('prepares a WhatsApp reply for %s with the UUID-only link', (reply, expected) => {
+    const href = new URL(replyWhatsAppHref(reply, 'Panchayat', id, link + '?tester=private'));
+    expect(href.origin).toBe('https://wa.me');
+    expect(href.pathname).toBe('/');
+    expect(href.searchParams.get('text')).toBe(expected + ' ' + link);
+    expect([...href.searchParams.keys()]).toEqual(['text']);
+  });
+  it('encodes typed titles and rejects malformed reply links', () => {
+    const href = new URL(replyWhatsAppHref('seen', 'A & B?', id, 'https://app.example.com'));
+    expect(href.searchParams.get('text')).toBe("I've seen A & B? too! " + link);
+    expect(() => replyWhatsAppHref('will_watch', 'Panchayat', 'bad', link)).toThrow('Invalid share link');
   });
   it('validates title, rating, bounds and line breaks, permits an off-catalogue title and optional fields', () => {
     expect(validShareInput({ ...base, titleId: null, title: 'Unknown', name: '', take: '' })).toBe(true);
