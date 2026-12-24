@@ -8,6 +8,66 @@ Placeholders such as `{p1}`, `{group}`, `{count}` and `{winner}` are runtime val
 
 | Screen | Key | Indian English | Hinglish |
 | --- | --- | --- | --- |
+| watchShare | home_cta | Watched something? Tell a friend | Watched something? Tell a friend |
+| watchShare | title_cta | Tell a friend | Tell a friend |
+| watchShare | heading | Tell a friend about something you watched | Tell a friend about something you watched |
+| watchShare | choose_title | What did you watch? | Kya dekha? |
+| watchShare | search_placeholder | Search or type a title | Search or type a title |
+| watchShare | choose_custom | Use “{title}” as typed | Use “{title}” as typed |
+| watchShare | unknown_availability | We don’t have where-to-watch details for this title. | We don’t have where-to-watch details for this title. |
+| watchShare | no_listings | No where-to-watch details are listed in our India catalogue. | No where-to-watch details are listed in our India catalogue. |
+| watchShare | change_title | Change title | Change title |
+| watchShare | how_was_it | How was it? | How was it? |
+| watchShare | loved | Loved it | Loved it |
+| watchShare | liked | Liked it | Liked it |
+| watchShare | skip | Skip it | Skip it |
+| watchShare | take | One-line take (optional) | One-line take (optional) |
+| watchShare | take_placeholder | What stood out? | What stood out? |
+| watchShare | name | First name (optional) | First name (optional) |
+| watchShare | name_placeholder | Your first name | Your first name |
+| watchShare | public_notice | Anyone with your link can see the title, rating, take and name you enter. | Anyone with your link can see the title, rating, take and name you enter. |
+| watchShare | create | Create share link | Create share link |
+| watchShare | creating | Creating link… | Creating link… |
+| watchShare | setup | Watch sharing isn’t ready yet. Please try again later. | Watch sharing isn’t ready yet. Please try again later. |
+| watchShare | network | Couldn’t reach watch sharing. Please try again. | Couldn’t reach watch sharing. Please try again. |
+| watchShare | limit | You’ve reached the sharing or reply limit. Try again later. | You’ve reached the sharing or reply limit. Try again later. |
+| watchShare | invalid | Please check your details and try again. | Please check your details and try again. |
+| watchShare | ready | Your link is ready | Your link is ready |
+| watchShare | friend_watched | {name} watched this | {name} watched this |
+| watchShare | anonymous_watched | A friend watched this | A friend watched this |
+| watchShare | you_watched | You watched this | You watched this |
+| watchShare | where_to_watch | Where to watch in India | Where to watch in India |
+| watchShare | check_provider | Check access and availability with the provider. | Check access and availability with the provider. |
+| watchShare | share_link | Share link | Share link |
+| watchShare | reply_heading | What do you think? | What do you think? |
+| watchShare | will_watch | I'll watch it | I'll watch it |
+| watchShare | seen | Seen it | Seen it |
+| watchShare | not_for_me | Not for me | Not for me |
+| watchShare | reply_done | Reply sent. Thanks! | Reply sent. Thanks! |
+| watchShare | replies | Friends’ replies | Friends’ replies |
+| watchShare | no_replies | No replies yet. Share your link and check back here. | No replies yet. Share your link and check back here. |
+| watchShare | anonymous_replies | Replies are anonymous. One reply per device. | Replies are anonymous. One reply per device. |
+| watchShare | refresh | Refresh replies | Refresh replies |
+| watchShare | refreshing | Refreshing… | Refreshing… |
+| watchShare | missing | This share isn’t available. | This share isn’t available. |
+| watchShare | loading | Loading shared watch… | Loading shared watch… |
+| watchShare | try_again | Try again | Try again |
+| watchShare | back_home | Back to Home | Back to Home |
+| watchShare | manual | Press and hold the link to copy it. | Press and hold the link to copy it. |
+| watchShare | copied | Copied! | Copied! |
+| watchShare | send_whatsapp | Send to WhatsApp | Send to WhatsApp |
+| watchShare | copy_link | Copy link | Copy link |
+| watchShare | separator | . | . |
+| watchShare | home_label | {brand} home | {brand} home |
+| watchShare | subscription | Subscription | Subscription |
+| watchShare | free_ads | Free with ads | Free with ads |
+| watchShare | free | Free | Free |
+| watchShare | rent | Rent | Rent |
+| watchShare | buy | Buy | Buy |
+| watchShare | meta_separator |  ·  |  ·  |
+| watchShare | take_count | {count}/80 | {count}/80 |
+| watchShare | metadata_title | A watch from a friend | A watch from a friend |
+| watchShare | metadata_description | See what a friend watched and send them a quick reply. | See what a friend watched and send them a quick reply. |
 | checkin | lovedHeadline | {group} loved | {group} loved |
 | checkin | likedHeadline | {group} liked | {group} liked |
 | checkin | splitHeadline | {group} were split on | {group} were split on |
