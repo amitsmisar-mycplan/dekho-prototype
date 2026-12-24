@@ -11,7 +11,7 @@ import path from 'node:path';
 const require = createRequire(path.resolve(process.env.POLL_SHARE_TOOLS_DIR || '/tmp/dekho-share-test', 'package.json'));
 const { chromium } = require('playwright');
 const origin = 'http://127.0.0.1:3922';
-const screenshots = process.env.DISCOVERY_SCREENSHOTS || 'docs/series-romance';
+const screenshots = process.env.DISCOVERY_SCREENSHOTS || '/tmp/dekho-romance-series-screenshots';
 const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', '3922'], { stdio: 'inherit' });
 let browser;
 try {
@@ -45,7 +45,7 @@ try {
   await series.getByRole('heading').waitFor();
   await page.setViewportSize({ width: 390, height: 1180 });
   await series.scrollIntoViewIfNeeded();
-  await waitForCount(series.locator('article.movie-card'), 8);
+  await waitForCount(series.locator('article.movie-card'), 13);
   assert.ok(await romance.isVisible());
   await shot('home.jpg');
   await page.evaluate(() => window.scrollBy({ top: 220, behavior: 'instant' }));
@@ -72,14 +72,11 @@ try {
   await shot('romance-movies.jpg');
   await movies.press('ArrowRight');
   assert.equal(await shows.isChecked(), true);
-  await dialog.getByText('No picks match this mood and format yet.').waitFor();
-  assert.equal(await cards.count(), 0);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await shot('romance-series-empty.jpg');
-  await page.setViewportSize({ width: 390, height: 1100 });
-  await dialog.getByRole('button', { name: 'Show all formats' }).click();
   await waitForCount(cards, 4);
-  assert.equal(await all.isChecked(), true);
+  const romanceSeries = await cards.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+  assert.equal(new Set(romanceSeries).size, 4);
+  assert.ok(romanceSeries.every(link => ['/t/bandish-bandits','/t/finding-her-edge','/t/little-things','/t/mismatched','/t/permanent-roommates'].includes(link)));
+  await shot('romance-series.jpg');
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
 
@@ -94,12 +91,23 @@ try {
   await page.keyboard.press('Escape');
   await dialog.waitFor({ state: 'hidden' });
 
+  await page.getByRole('button', { name: 'Family', exact: true }).click();
+  await shows.locator('..').click();
+  await dialog.getByText('No picks match this mood and format yet.').waitFor();
+  assert.equal(await cards.count(), 0);
+  await shot('family-series-empty.jpg');
+  await dialog.getByRole('button', { name: 'Show all formats' }).click();
+  await waitForCount(cards, 4);
+  assert.equal(await all.isChecked(), true);
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+
   await page.goto(origin + '/search');
   const searchFormat = page.getByRole('group', { name: 'Title format' });
   const seriesRadio = searchFormat.getByRole('radio', { name: 'Series', exact: true });
   await seriesRadio.locator('..').click();
   const results = page.locator('a.search-result');
-  await waitForCount(results, 8);
+  await waitForCount(results, 13);
   assert.ok((await results.allTextContents()).every(text => text.includes('Series') || text.includes('series')));
   await shot('search-series.jpg');
   await page.locator('#title-search').fill('Neena Gupta');

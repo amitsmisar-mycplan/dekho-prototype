@@ -10,12 +10,12 @@ describe('title decisions', () => {
   it('pins the original in both directions and filters the remaining recommendations', async () => {
     const hindi = (await dataSource.getTitle('drishyam-2'))!, original = (await dataSource.getTitle('drishyam-2-malayalam'))!;
     const prefs = { ...defaultPreferences(), services: ['sonyliv'] };
-    const matches = titleRecommendations(hindi, await dataSource.getSimilar(hindi.id, 68), [original], prefs, true);
+    const matches = titleRecommendations(hindi, await dataSource.getSimilar(hindi.id, (await dataSource.getCatalogInfo()).titleCount), [original], prefs, true);
     expect(matches[0].title.id).toBe(original.id);
     expect(matches[0].because).toBe('Original Malayalam version');
     expect(matches.slice(1).every((r) => r.title.providers.some((o) => o.providerId === 'sonyliv' && o.type === 'stream'))).toBe(true);
     expect(versionLabel(original, hindi)).toBe('Hindi remake');
-    const all = titleRecommendations(hindi, await dataSource.getSimilar(hindi.id, 68), [original], prefs, false);
+    const all = titleRecommendations(hindi, await dataSource.getSimilar(hindi.id, (await dataSource.getCatalogInfo()).titleCount), [original], prefs, false);
     expect(all).toHaveLength(8); expect(new Set(all.map((r) => r.title.id)).size).toBe(8);
     expect(versionLabel(hindi, (await dataSource.getTitle('vikram'))!)).toBeNull();
   });

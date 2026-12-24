@@ -13,7 +13,7 @@ Store-only offers (Apple TV store, Google Play, YouTube, Amazon Video) are liste
 | 3 | Kumbalangi Nights | 2019 | Malayalam | Prime Video (stream) | Prime Video (stream) | High | Apple TV store rent/buy (store, not applied). | 2026-11-14 |
 | 4 | Laapataa Ladies | 2024 | Hindi | Netflix (stream) | Netflix (stream) | High | No change. | 2026-11-14 |
 | 5 | Severance | 2022 | English | Apple TV+ (stream) | Apple TV+ (stream) | High | Also via paid Apple TV channel inside Prime Video; not in regular Prime. | 2026-11-14 |
-| 6 | Stranger Things | 2016 | English | Netflix (stream) | Netflix (stream) | High | No change. | 2026-11-14 |
+| 6 | Stranger Things | 2016 | English | Netflix (stream) | Netflix (stream) | High | No provider change; five seasons confirmed 2026-12-24. | 2026-11-14 |
 | 7 | Ted Lasso | 2020 | English | Apple TV+ (stream) | Apple TV+ (stream) | High | Also via Apple TV channel on Prime Video. | 2026-11-14 |
 | 8 | 12th Fail | 2023 | Hindi | JioHotstar (stream) | JioHotstar (stream); JioHotstar (free, ads) | High | Ad-supported option also listed. | 2026-11-14 |
 | 9 | 777 Charlie | 2022 | Kannada | ZEE5 (stream) | JioHotstar (stream); Prime Video (stream, Hindi only) | Medium | Prime Video carries the Hindi version only; not verified for Kannada. | 2026-11-14 |
@@ -81,8 +81,15 @@ Store-only offers (Apple TV store, Google Play, YouTube, Amazon Video) are liste
 | 71 | Kirik Party | 2016 | Kannada | New title | JioHotstar (free, ads) | User verified | Provider assignments supplied by tester; rating illustrative. | 2026-11-16 |
 | 72 | Sapta Saagaradaache Ello – Side A | 2023 | Kannada | New title | Prime Video (stream) | User verified | Provider assignments supplied by tester; rating illustrative. | 2026-11-16 |
 | 73 | Garuda Gamana Vrishabha Vahana | 2021 | Kannada | New title | ZEE5 (stream) | User verified | Provider assignments supplied by tester; rating illustrative. | 2026-11-16 |
-
+| 74 | People We Meet on Vacation | 2026 | English | New title | Netflix (stream) | High | Official Netflix India listing; rating illustrative. | 2026-12-24 |
+| 75 | Finding Her Edge | 2026 | English | New title | Netflix (stream) | High | One season; JustWatch India; rating illustrative. | 2026-12-24 |
+| 76 | Bandish Bandits | 2020 | Hindi | New title | Prime Video (stream) | High | Two seasons; partial free availability excluded; rating illustrative. | 2026-12-24 |
+| 77 | Permanent Roommates | 2014 | Hindi | New title | Prime Video (stream) | High | Three seasons; JustWatch India season 1 and show listing; partial free access excluded; rating illustrative. | 2026-12-24 |
+| 78 | Little Things | 2016 | Hindi | New title | Netflix (stream) | High | Four seasons; JustWatch India season 4 and show listing; bilingual show classified Hindi as requested; rating illustrative. | 2026-12-24 |
+| 79 | Mismatched | 2020 | Hindi | New title | Netflix (stream) | High | Three seasons; JustWatch India and Netflix India; rating illustrative. | 2026-12-24 |
 
 Rows 31-68 verified 2026-11-14. Full evidence (sources, official pages, conflicts) is in scripts/india-streaming-68-2026-11-14.csv.
 
 Rows 69–73 use the provider assignments supplied by the tester on 2026-11-16; these additions are not part of the 68-title evidence CSV.
+
+Rows 74–79 verified 2026-12-24; source and credit details are in [docs/romance-series-additions.md](../docs/romance-series-additions.md).

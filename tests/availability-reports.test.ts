@@ -16,7 +16,7 @@ it('restores verified titles to hero eligibility, uses Netflix for Glass Onion, 
  const hero=homeSelections(titles,{...defaultPreferences(),languages:['Malayalam'],services:['prime-video']}).hero;
  expect(hero.some(t=>t.id==='drishyam-2-malayalam'||t.id==='joji')).toBe(true);
 });
-it('stores HTTPS evidence for all 73 titles and rejects unsafe evidence URLs',async()=>{
+it('stores HTTPS evidence for all 79 titles and rejects unsafe evidence URLs',async()=>{
  const titles=await dataSource.listTitles();expect(titles.every(t=>t.sourceUrl?.startsWith('https://'))).toBe(true);
  // Every source URL was copied directly, without replacing evidence by inferred provider URLs.
  const csv=readFileSync('scripts/india-streaming-68-2026-11-14.csv','utf8');for(const t of titles.filter(t=>t.verifiedAt==='2026-11-14'))expect(csv).toContain(t.sourceUrl!);

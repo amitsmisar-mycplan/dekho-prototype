@@ -38,7 +38,7 @@ export function parseCatalog(input: unknown, providers: readonly Provider[]): Ca
     requireValue(strings(title.aliases) && strings(title.cast) && title.cast.length === 4 && strings(title.genres) && title.genres.length > 0, `${title.id} aliases/cast/genres`);
     requireValue(strings(title.languages) && title.languages.length > 0 && title.languages.every((l) => (languages as readonly string[]).includes(l)) && typeof title.originalLanguage === 'string' && title.languages.includes(title.originalLanguage), `${title.id} languages`);
     requireValue(strings(title.moods) && title.moods.every((m) => (moods as readonly string[]).includes(m)), `${title.id} moods`);
-    requireValue(typeof title.year === 'number' && Number.isInteger(title.year) && title.year >= 2015 && title.year <= 2026, `${title.id} year`);
+    requireValue(typeof title.year === 'number' && Number.isInteger(title.year) && title.year >= 2014 && title.year <= 2026, `${title.id} year`);
     requireValue((title.type === 'movie' && positiveInteger(title.runtimeMin) && title.seasons === undefined) || (title.type === 'series' && positiveInteger(title.seasons) && title.runtimeMin === undefined), `${title.id} runtime/seasons`);
     requireValue(typeof title.tmdbRating === 'number' && Number.isFinite(title.tmdbRating) && title.tmdbRating >= 0 && title.tmdbRating <= 10, `${title.id} rating`);
     requireValue(title.tmdbRatingIllustrative === undefined || title.tmdbRatingIllustrative === true, `${title.id} illustrative rating`);

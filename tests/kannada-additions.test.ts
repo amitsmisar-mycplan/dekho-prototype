@@ -42,7 +42,7 @@ it('pins Chapter 1 first for Chapter 2, without duplicates or a remake label', a
   const chapter1 = (await dataSource.getTitle('k-g-f-chapter-1'))!;
   expect(chapter2.sequelOf).toBe(chapter1.id);
   expect(chapter2.remakeOf).toBeUndefined();
-  const recommendations = titleRecommendations(chapter2,await dataSource.getSimilar(chapter2.id,73),[chapter1],{...defaultPreferences(),services:['netflix']},true);
+  const recommendations = titleRecommendations(chapter2,await dataSource.getSimilar(chapter2.id,(await dataSource.getCatalogInfo()).titleCount),[chapter1],{...defaultPreferences(),services:['netflix']},true);
   expect(recommendations[0]).toMatchObject({title:{id:chapter1.id},because:'Previous chapter'});
   expect(recommendations.filter(r=>r.title.id===chapter1.id)).toHaveLength(1);
   expect(versionLabel(chapter1,chapter2)).toBe('Next chapter');

@@ -1583,7 +1583,7 @@
       ],
       "type": "series",
       "year": 2016,
-      "seasons": 4,
+      "seasons": 5,
       "languages": [
         "English"
       ],
@@ -4028,6 +4028,307 @@
       ],
       "verifiedAt": "2026-11-16",
       "sourceUrl": "https://www.justwatch.com/in/search?q=Garuda%20Gamana%20Vrishabha%20Vahana"
+    },
+    {
+      "id": "people-we-meet-on-vacation",
+      "slug": "people-we-meet-on-vacation",
+      "title": "People We Meet on Vacation",
+      "aliases": [
+        "pwmov",
+        "people we meet on holiday"
+      ],
+      "type": "movie",
+      "year": 2026,
+      "runtimeMin": 117,
+      "languages": [
+        "English"
+      ],
+      "originalLanguage": "English",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "cast": [
+        "Emily Bader",
+        "Tom Blyth",
+        "Sarah Catherine Hook",
+        "Lucien Laviscount"
+      ],
+      "director": "Brett Haley",
+      "synopsis": "Two longtime friends with very different personalities reconnect on a trip and confront the feelings their annual holidays have kept hidden.",
+      "tmdbRating": 7.2,
+      "tmdbRatingIllustrative": true,
+      "certification": "A",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#B66857",
+        "#283F57"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "netflix",
+          "type": "stream",
+          "deepLink": "https://www.netflix.com/in/title/81764371",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.netflix.com/in/title/81764371"
+    },
+    {
+      "id": "finding-her-edge",
+      "slug": "finding-her-edge",
+      "title": "Finding Her Edge",
+      "aliases": [
+        "finding her edge netflix"
+      ],
+      "type": "series",
+      "year": 2026,
+      "seasons": 1,
+      "languages": [
+        "English"
+      ],
+      "originalLanguage": "English",
+      "genres": [
+        "Romance",
+        "Drama",
+        "Sport"
+      ],
+      "cast": [
+        "Madelyn Keys",
+        "Cale Ambrozic",
+        "Olly Atkins",
+        "Alexandra Beaton"
+      ],
+      "director": "Shamim Sarif",
+      "synopsis": "A competitive ice dancer rebuilds her career with a new partner while unresolved feelings for her former partner complicate her return to competition.",
+      "tmdbRating": 7.1,
+      "tmdbRatingIllustrative": true,
+      "certification": "U/A 13+",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#5C7299",
+        "#28314F"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "netflix",
+          "type": "stream",
+          "deepLink": "https://www.netflix.com/in/title/81940247",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.justwatch.com/in/tv-show/finding-her-edge"
+    },
+    {
+      "id": "bandish-bandits",
+      "slug": "bandish-bandits",
+      "title": "Bandish Bandits",
+      "aliases": [
+        "bandish bandit",
+        "बंदिश बैंडिट्स"
+      ],
+      "type": "series",
+      "year": 2020,
+      "seasons": 2,
+      "languages": [
+        "Hindi"
+      ],
+      "originalLanguage": "Hindi",
+      "genres": [
+        "Romance",
+        "Drama",
+        "Music"
+      ],
+      "cast": [
+        "Ritwik Bhowmik",
+        "Shreya Chaudhry",
+        "Naseeruddin Shah",
+        "Atul Kulkarni"
+      ],
+      "director": "Anand Tiwari",
+      "synopsis": "A classical singer and an ambitious pop performer fall for each other as competing musical ambitions test their relationship and his family obligations.",
+      "tmdbRating": 8.2,
+      "tmdbRatingIllustrative": true,
+      "certification": "U/A 16+",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#C18B48",
+        "#443A53"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "prime-video",
+          "type": "stream",
+          "deepLink": "https://www.primevideo.com/detail/0SUFMABNVXME4T25TVY9BUUFP6",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.justwatch.com/in/tv-show/bandish-bandits"
+    },
+    {
+      "id": "permanent-roommates",
+      "slug": "permanent-roommates",
+      "title": "Permanent Roommates",
+      "aliases": [
+        "permanent room mates",
+        "permanent roommates"
+      ],
+      "type": "series",
+      "year": 2014,
+      "seasons": 3,
+      "languages": [
+        "Hindi"
+      ],
+      "originalLanguage": "Hindi",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "cast": [
+        "Sumeet Vyas",
+        "Nidhi Singh",
+        "Deepak Kumar Mishra",
+        "Shishir Sharma"
+      ],
+      "director": "Sameer Saxena",
+      "synopsis": "When their long-distance romance becomes an in-person relationship, a hesitant Tanya and eager Mikesh must decide how to live together and whether to marry.",
+      "tmdbRating": 8.3,
+      "tmdbRatingIllustrative": true,
+      "certification": "U/A 16+",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#AD7664",
+        "#534A65"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "prime-video",
+          "type": "stream",
+          "deepLink": "https://www.primevideo.com/detail/0PMEGQL9RARKXFWDWBSLJEQ2LF",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.justwatch.com/in/tv-show/permanent-roommates/season-1"
+    },
+    {
+      "id": "little-things",
+      "slug": "little-things",
+      "title": "Little Things",
+      "aliases": [
+        "little things netflix",
+        "little things web series"
+      ],
+      "type": "series",
+      "year": 2016,
+      "seasons": 4,
+      "languages": [
+        "Hindi"
+      ],
+      "originalLanguage": "Hindi",
+      "genres": [
+        "Romance",
+        "Comedy"
+      ],
+      "cast": [
+        "Dhruv Sehgal",
+        "Mithila Palkar",
+        "Navni Parihar",
+        "Rishi Deshpande"
+      ],
+      "director": "Ajay Bhuyan",
+      "synopsis": "Kavya and Dhruv navigate jobs, family, everyday compromises and the changing contours of their relationship as young adults in Mumbai.",
+      "tmdbRating": 8.0,
+      "tmdbRatingIllustrative": true,
+      "certification": "U/A 16+",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#B98268",
+        "#344D52"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "netflix",
+          "type": "stream",
+          "deepLink": "https://www.netflix.com/in/title/81011159",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.justwatch.com/in/tv-show/little-things/season-4"
+    },
+    {
+      "id": "mismatched",
+      "slug": "mismatched",
+      "title": "Mismatched",
+      "aliases": [
+        "mismatch",
+        "mismatched netflix"
+      ],
+      "type": "series",
+      "year": 2020,
+      "seasons": 3,
+      "languages": [
+        "Hindi"
+      ],
+      "originalLanguage": "Hindi",
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
+      "cast": [
+        "Prajakta Koli",
+        "Rohit Saraf",
+        "Taaruk Raina",
+        "Vihaan Samat"
+      ],
+      "director": "Akarsh Khurana",
+      "synopsis": "An aspiring programmer and a romantic classmate meet at a summer course after their families try to arrange a match. Friendships and competing futures complicate their growing connection.",
+      "tmdbRating": 6.7,
+      "tmdbRatingIllustrative": true,
+      "certification": "U/A 13+",
+      "posterPath": null,
+      "backdropPath": null,
+      "palette": [
+        "#AE6F9A",
+        "#3C3C65"
+      ],
+      "moods": [
+        "Romance"
+      ],
+      "providers": [
+        {
+          "providerId": "netflix",
+          "type": "stream",
+          "deepLink": "https://www.netflix.com/in/title/80220079",
+          "verifiedAt": "2026-12-24"
+        }
+      ],
+      "verifiedAt": "2026-12-24",
+      "sourceUrl": "https://www.justwatch.com/in/tv-show/mismatched"
     }
   ]
 }
