@@ -1,6 +1,6 @@
 import { supabaseUrl, supabaseAnonKey } from './polls/config';
 
-export const recordedEvents = ['app_open', 'search', 'shortlist_add', 'poll_create', 'poll_share', 'poll_open', 'vote_cast', 'result_view', 'watch_click'] as const;
+export const recordedEvents = ['app_open', 'search', 'shortlist_add', 'poll_create', 'poll_share', 'poll_open', 'vote_cast', 'result_view', 'watch_click', 'share_create', 'share_send', 'share_open', 'share_reply'] as const;
 type RecordedEvent = typeof recordedEvents[number];
 type Event = RecordedEvent | 'checkin_shown' | 'checkin_done' | 'verdict_share' | 'next_poll_start' | 'onboarding_step' | 'onboarding_complete' | 'preferences_edit' | 'title_view' | 'similar_tap' | 'provider_tap';
 type Props = Record<string, unknown>;
@@ -51,15 +51,16 @@ export function eventFields(event: Event, props: Props) {
   const poll = pollId(props.pollId), title = titleId(props.titleId);
   const needsPoll = ['poll_create', 'poll_share', 'poll_open', 'vote_cast', 'result_view'].includes(event);
   const needsTitle = ['shortlist_add', 'vote_cast', 'watch_click'].includes(event);
+  const watchShare = ['share_create', 'share_send', 'share_open', 'share_reply'].includes(event);
   const purpose = props.purpose === 'solo' || props.purpose === 'together' ? props.purpose : null;
   const method = shareMethods.find(m => m === props.method) ?? null;
-  if ((needsPoll && !poll) || (needsTitle && !title) || (event === 'poll_create' && !purpose) || (event === 'poll_share' && !method)) return null;
+  if ((event === 'share_send' && method !== 'copy' && method !== 'whatsapp') || (needsPoll && !poll) || (needsTitle && !title) || (event === 'poll_create' && !purpose) || (event === 'poll_share' && !method)) return null;
   return {
     p_event: event,
     p_poll_id: needsPoll || event === 'watch_click' ? poll : null,
-    p_title_id: needsTitle ? title : null,
+    p_title_id: needsTitle || watchShare ? title : null,
     p_purpose: event === 'poll_create' ? purpose : null,
-    p_share_method: event === 'poll_share' ? method : null,
+    p_share_method: event === 'poll_share' || event === 'share_send' ? method : null,
   };
 }
 

@@ -3366,7 +3366,216 @@ export const checkinCopy = {
     "hinglish": "Could not find the next picks. Please try again."
   }
 } as const;
-export const copy = { checkin: checkinCopy, common: commonCopy, kit: kitCopy, shortlist: shortlistCopy, home: homeCopy, welcome: welcomeCopy, pollCreate: pollCreateCopy, voter: voterCopy, artwork: artworkCopy, profile: profileCopy, search: searchCopy, results: resultsCopy, title: titleCopy, shareCard: shareCardCopy, install: installCopy, catalog: catalogCopy, pollErrors: pollErrorsCopy, brand: brandCopy, labels: labelsCopy } as const;
+export const watchShareCopy = {
+  "home_cta": {
+    "indianEnglish": "Watched something? Tell a friend",
+    "hinglish": "Watched something? Tell a friend"
+  },
+  "title_cta": {
+    "indianEnglish": "Tell a friend",
+    "hinglish": "Tell a friend"
+  },
+  "heading": {
+    "indianEnglish": "Tell a friend about something you watched",
+    "hinglish": "Tell a friend about something you watched"
+  },
+  "choose_title": {
+    "indianEnglish": "What did you watch?",
+    "hinglish": "Kya dekha?"
+  },
+  "search_placeholder": {
+    "indianEnglish": "Search or type a title",
+    "hinglish": "Search or type a title"
+  },
+  "choose_custom": {
+    "indianEnglish": "Use “{title}” as typed",
+    "hinglish": "Use “{title}” as typed"
+  },
+  "unknown_availability": {
+    "indianEnglish": "We don’t have where-to-watch details for this title.",
+    "hinglish": "We don’t have where-to-watch details for this title."
+  },
+  "no_listings": {
+    "indianEnglish": "No where-to-watch details are listed in our India catalogue.",
+    "hinglish": "No where-to-watch details are listed in our India catalogue."
+  },
+  "change_title": {
+    "indianEnglish": "Change title",
+    "hinglish": "Change title"
+  },
+  "how_was_it": {
+    "indianEnglish": "How was it?",
+    "hinglish": "How was it?"
+  },
+  "loved": {
+    "indianEnglish": "Loved it",
+    "hinglish": "Loved it"
+  },
+  "liked": {
+    "indianEnglish": "Liked it",
+    "hinglish": "Liked it"
+  },
+  "skip": {
+    "indianEnglish": "Skip it",
+    "hinglish": "Skip it"
+  },
+  "take": {
+    "indianEnglish": "One-line take (optional)",
+    "hinglish": "One-line take (optional)"
+  },
+  "take_placeholder": {
+    "indianEnglish": "What stood out?",
+    "hinglish": "What stood out?"
+  },
+  "name": {
+    "indianEnglish": "First name (optional)",
+    "hinglish": "First name (optional)"
+  },
+  "name_placeholder": {
+    "indianEnglish": "Your first name",
+    "hinglish": "Your first name"
+  },
+  "public_notice": {
+    "indianEnglish": "Anyone with your link can see the title, rating, take and name you enter.",
+    "hinglish": "Anyone with your link can see the title, rating, take and name you enter."
+  },
+  "create": {
+    "indianEnglish": "Create share link",
+    "hinglish": "Create share link"
+  },
+  "creating": {
+    "indianEnglish": "Creating link…",
+    "hinglish": "Creating link…"
+  },
+  "setup": {
+    "indianEnglish": "Watch sharing isn’t ready yet. Please try again later.",
+    "hinglish": "Watch sharing isn’t ready yet. Please try again later."
+  },
+  "network": {
+    "indianEnglish": "Couldn’t reach watch sharing. Please try again.",
+    "hinglish": "Couldn’t reach watch sharing. Please try again."
+  },
+  "limit": {
+    "indianEnglish": "You’ve reached the sharing or reply limit. Try again later.",
+    "hinglish": "You’ve reached the sharing or reply limit. Try again later."
+  },
+  "invalid": {
+    "indianEnglish": "Please check your details and try again.",
+    "hinglish": "Please check your details and try again."
+  },
+  "ready": {
+    "indianEnglish": "Your link is ready",
+    "hinglish": "Your link is ready"
+  },
+  "friend_watched": {
+    "indianEnglish": "{name} watched this",
+    "hinglish": "{name} watched this"
+  },
+  "anonymous_watched": {
+    "indianEnglish": "A friend watched this",
+    "hinglish": "A friend watched this"
+  },
+  "you_watched": {
+    "indianEnglish": "You watched this",
+    "hinglish": "You watched this"
+  },
+  "where_to_watch": {
+    "indianEnglish": "Where to watch in India",
+    "hinglish": "Where to watch in India"
+  },
+  "check_provider": {
+    "indianEnglish": "Check access and availability with the provider.",
+    "hinglish": "Check access and availability with the provider."
+  },
+  "share_link": {
+    "indianEnglish": "Share link",
+    "hinglish": "Share link"
+  },
+  "reply_heading": {
+    "indianEnglish": "What do you think?",
+    "hinglish": "What do you think?"
+  },
+  "will_watch": {
+    "indianEnglish": "I'll watch it",
+    "hinglish": "I'll watch it"
+  },
+  "seen": {
+    "indianEnglish": "Seen it",
+    "hinglish": "Seen it"
+  },
+  "not_for_me": {
+    "indianEnglish": "Not for me",
+    "hinglish": "Not for me"
+  },
+  "reply_done": {
+    "indianEnglish": "Reply sent. Thanks!",
+    "hinglish": "Reply sent. Thanks!"
+  },
+  "replies": {
+    "indianEnglish": "Friends’ replies",
+    "hinglish": "Friends’ replies"
+  },
+  "no_replies": {
+    "indianEnglish": "No replies yet. Share your link and check back here.",
+    "hinglish": "No replies yet. Share your link and check back here."
+  },
+  "anonymous_replies": {
+    "indianEnglish": "Replies are anonymous. One reply per device.",
+    "hinglish": "Replies are anonymous. One reply per device."
+  },
+  "refresh": {
+    "indianEnglish": "Refresh replies",
+    "hinglish": "Refresh replies"
+  },
+  "refreshing": {
+    "indianEnglish": "Refreshing…",
+    "hinglish": "Refreshing…"
+  },
+  "missing": {
+    "indianEnglish": "This share isn’t available.",
+    "hinglish": "This share isn’t available."
+  },
+  "loading": {
+    "indianEnglish": "Loading shared watch…",
+    "hinglish": "Loading shared watch…"
+  },
+  "try_again": {
+    "indianEnglish": "Try again",
+    "hinglish": "Try again"
+  },
+  "back_home": {
+    "indianEnglish": "Back to Home",
+    "hinglish": "Back to Home"
+  },
+  "manual": {
+    "indianEnglish": "Press and hold the link to copy it.",
+    "hinglish": "Press and hold the link to copy it."
+  },
+  "copied": {
+    "indianEnglish": "Copied!",
+    "hinglish": "Copied!"
+  },
+  "send_whatsapp": {
+    "indianEnglish": "Send to WhatsApp",
+    "hinglish": "Send to WhatsApp"
+  },
+  "copy_link": {
+    "indianEnglish": "Copy link",
+    "hinglish": "Copy link"
+  },
+  "separator": {"indianEnglish": ".", "hinglish": "."},
+  "home_label": {"indianEnglish": "{brand} home", "hinglish": "{brand} home"},
+  "subscription": {"indianEnglish": "Subscription", "hinglish": "Subscription"},
+  "free_ads": {"indianEnglish": "Free with ads", "hinglish": "Free with ads"},
+  "free": {"indianEnglish": "Free", "hinglish": "Free"},
+  "rent": {"indianEnglish": "Rent", "hinglish": "Rent"},
+  "buy": {"indianEnglish": "Buy", "hinglish": "Buy"},
+  "meta_separator": {"indianEnglish": " · ", "hinglish": " · "},
+  "take_count": {"indianEnglish": "{count}/80", "hinglish": "{count}/80"},
+  "metadata_title": {"indianEnglish": "A watch from a friend", "hinglish": "A watch from a friend"},
+  "metadata_description": {"indianEnglish": "See what a friend watched and send them a quick reply.", "hinglish": "See what a friend watched and send them a quick reply."}
+} as const;
+export const copy = { watchShare: watchShareCopy, checkin: checkinCopy, common: commonCopy, kit: kitCopy, shortlist: shortlistCopy, home: homeCopy, welcome: welcomeCopy, pollCreate: pollCreateCopy, voter: voterCopy, artwork: artworkCopy, profile: profileCopy, search: searchCopy, results: resultsCopy, title: titleCopy, shareCard: shareCardCopy, install: installCopy, catalog: catalogCopy, pollErrors: pollErrorsCopy, brand: brandCopy, labels: labelsCopy } as const;
 export type CopyScreen = keyof typeof copy;
 export function formatCopy(line: CopyLine, params: Record<string, unknown> = {}, tone: Tone = 'indianEnglish'): string { return line[tone].replace(/\{(\w+)\}/g, (placeholder, name: string) => Object.hasOwn(params, name) ? String(params[name]) : placeholder); }
 /** Convenience for tests/tools; UI imports the specific screen to enable tree shaking. */

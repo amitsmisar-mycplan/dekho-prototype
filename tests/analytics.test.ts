@@ -109,6 +109,22 @@ describe('production-only anonymous telemetry', () => {
     expect(eventFields('watch_click', { titleId: 'vikram' })?.p_poll_id).toBeNull();
   });
 
+  it('tracks share stages without custom titles, reply choices or share identifiers', () => {
+    const browser = runtime('?tester=watch');
+    const privateProps = { name: 'Private Name', take: 'Private Take', title: 'Private custom title', shareId: uuid, reply: 'seen' };
+    recordAnalytics(config, browser, 'share_create', { ...privateProps, titleId: null });
+    recordAnalytics(config, browser, 'share_send', { ...privateProps, titleId: 'panchayat', method: 'copy' });
+    recordAnalytics(config, browser, 'share_open', privateProps);
+    recordAnalytics(config, browser, 'share_reply', privateProps);
+    const rows = payloads(browser);
+    expect(rows.map(row => row.p_event)).toEqual(['app_open','share_create','share_send','share_open','share_reply']);
+    expect(rows[1]).toMatchObject({ p_title_id: null, p_poll_id: null, p_share_method: null });
+    expect(rows[2]).toMatchObject({ p_title_id: 'panchayat', p_share_method: 'copy', p_poll_id: null });
+    expect(JSON.stringify(rows)).not.toMatch(/Private|shareId|seen/);
+    expect(eventFields('share_send', { method: 'result-files' })).toBeNull();
+    expect(eventFields('share_send', {})).toBeNull();
+  });
+
   it('rejects unsupported events and invalid required identifiers and enum values', () => {
     expect(eventFields('poll_open', { pollId: 'x' })).toBeNull();
     expect(eventFields('poll_open', { pollId: 'abcdefg!' })).toBeNull();
