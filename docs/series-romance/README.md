@@ -1,6 +1,8 @@
 # Romance and series discovery
 
-Counts from the unchanged India sample catalogue, restricted to titles with an original-audio stream or free offer (`canPickTonight`). Counts are by original language; each title is counted once in each relevant column. Romance is based on the Romance genre, not a mood tag.
+Historical snapshot from the discovery PR (before the five Kannada films and six romance additions). For the current counts and source evidence, see [Romance and series catalogue additions](../romance-series-additions.md).
+
+Counts from the then-unchanged India sample catalogue, restricted to titles with an original-audio stream or free offer (`canPickTonight`). Counts are by original language; each title is counted once in each relevant column. Romance is based on the Romance genre, not a mood tag.
 
 | Original language | Watchable Romance | Watchable series |
 | --- | ---: | ---: |
